@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at": "2026-11-28T19:00:39.249183+01:00",
-    "generated_display": "28/11/2026 19:00",
-    "today_iso": "2026-11-28",
-    "riccardo_synced": true,
-    "flavio_synced": true
+    "generated_at": "2026-11-29T00:23:48.096753+01:00",
+    "generated_display": "29/11/2026 00:23",
+    "today_iso": "2026-11-29",
+    "riccardo_synced": false,
+    "flavio_synced": false
   },
   "riccardo": {
     "oggi": {
       "data": "2026-11-28",
-      "synced_today": true,
+      "synced_today": false,
       "recovery": 64.0,
       "hrv": 86.9,
       "rhr": 55.0,
@@ -31,26 +31,38 @@
       "resp_rate_baseline": 12.9
     },
     "peso": {
-      "ultimo": 103.4,
-      "media_3gg": 102.83,
-      "media_30gg": 102.27,
-      "delta_30gg": 0.56,
+      "ultimo": 102.3,
+      "media_3gg": 102.67,
+      "media_30gg": 102.53,
+      "delta_30gg": 0.14,
       "target_min": 103.0,
       "target_max": 105.0
     },
     "punti_ieri": {
-      "tipo": "RADUNO (Con Coach)",
-      "max": 0,
-      "fatti": 0,
+      "tipo": "HOME",
+      "max": 10,
+      "fatti": 5,
       "dettagli": [
         [
-          "Log LA28",
-          "In pausa con Coach — compilare solo Log Materiali"
+          "Fitness (Garmin)",
+          "+5 / 5 pt 🟢 (Sirolo Ciclismo 1.33h completato)"
+        ],
+        [
+          "Fisio & Piedi",
+          "+0 / 3 pt 🔴 (Dolore: 1/5)"
+        ],
+        [
+          "Cura Foil",
+          "+0 / 1 pt 🔴"
+        ],
+        [
+          "Tattica & Video",
+          "+0 / 1 pt 🔴"
         ]
       ],
       "dolore": 1
     },
-    "trend_punti_7gg_pct": null,
+    "trend_punti_7gg_pct": 65,
     "dolore_oggi": "1.0",
     "nota_dolore": null,
     "quiver": {
@@ -108,78 +120,66 @@
         "load_wk_180": 93
       },
       "cardio": {
-        "ieri_dur": 1.33,
-        "ieri_km": 35.7,
-        "ieri_hr": 144,
-        "avg7": 1.39,
-        "n7": 3,
-        "sum_dur7": 4.18,
-        "sum_km7": 113.6,
-        "avg_km7": 37.9,
-        "sum_load7": 297,
-        "avg30": 1.33,
-        "n30": 8,
-        "sess_wk_30": 1.9,
-        "h_wk_30": 2.48,
-        "km_wk_30": 60.3,
-        "load_wk_30": 167,
-        "avg180": 1.1,
-        "n180": 23,
+        "ieri_dur": 0.85,
+        "ieri_km": 2.3,
+        "ieri_hr": 147,
+        "avg7": 1.26,
+        "n7": 4,
+        "sum_dur7": 5.03,
+        "sum_km7": 115.9,
+        "avg_km7": 29.0,
+        "sum_load7": 355,
+        "avg30": 1.27,
+        "n30": 9,
+        "sess_wk_30": 2.1,
+        "h_wk_30": 2.68,
+        "km_wk_30": 60.8,
+        "load_wk_30": 180,
+        "avg180": 1.09,
+        "n180": 24,
         "sess_wk_180": 0.9,
-        "km_wk_180": 22.2,
-        "load_wk_180": 99,
+        "km_wk_180": 22.3,
+        "load_wk_180": 101,
         "zones": {
           "7gg": [
-            9,
+            10,
+            71,
+            147,
             59,
-            118,
-            50,
             14
           ],
           "28gg": [
-            29,
-            176,
-            273,
-            68,
+            30,
+            188,
+            301,
+            78,
             23
           ],
           "60gg": [
-            73,
-            292,
-            448,
-            242,
+            74,
+            304,
+            477,
+            252,
             87
           ]
         }
       },
       "acwr": {
-        "ratio": 1.53,
-        "load_7gg": 664.5,
-        "load_28gg_wk": 434.5
+        "ratio": 1.61,
+        "load_7gg": 722.8,
+        "load_28gg_wk": 448.3
       },
       "blocco": {
         "label": "Casa",
         "start": "2026-11-27",
-        "days": 2,
+        "days": 3,
         "kite_km_tot": 0.0,
         "kite_km_day": 0.0,
-        "dry_h_tot": 1.3,
-        "dry_h_day": 0.65
+        "dry_h_tot": 2.2,
+        "dry_h_day": 0.73
       }
     },
     "history": [
-      {
-        "date": "2026-09-30",
-        "label": "30/09",
-        "recovery": 33.0,
-        "hrv": 76.9,
-        "rhr": 53.0,
-        "sleep_h": 7.34,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
-      },
       {
         "date": "2026-10-01",
         "label": "01/10",
@@ -871,10 +871,10 @@
         "hrv": 121.2,
         "rhr": 49.0,
         "sleep_h": 6.52,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "weight": 102.3,
+        "pain": 1.0,
+        "points_pct": 30,
+        "tipo": "Home"
       },
       {
         "date": "2026-11-28",
@@ -883,6 +883,18 @@
         "hrv": 86.9,
         "rhr": 55.0,
         "sleep_h": 7.09,
+        "weight": null,
+        "pain": 1.0,
+        "points_pct": 0,
+        "tipo": "Home"
+      },
+      {
+        "date": "2026-11-29",
+        "label": "29/11",
+        "recovery": null,
+        "hrv": null,
+        "rhr": null,
+        "sleep_h": null,
         "weight": null,
         "pain": null,
         "points_pct": null,
