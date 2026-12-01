@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T09:21:22.844522+01:00",
-    "generated_display": "01/12/2026 09:21",
+    "generated_at": "2026-12-01T09:45:38.657253+01:00",
+    "generated_display": "01/12/2026 09:45",
     "today_iso": "2026-12-01",
     "riccardo_synced": true,
     "flavio_synced": true
@@ -31,17 +31,17 @@
       "resp_rate_baseline": 12.9
     },
     "peso": {
-      "ultimo": 102.3,
-      "media_3gg": 102.67,
-      "media_30gg": 102.53,
-      "delta_30gg": 0.14,
+      "ultimo": 103.0,
+      "media_3gg": 102.9,
+      "media_30gg": 102.97,
+      "delta_30gg": -0.07,
       "target_min": 103.0,
       "target_max": 105.0
     },
     "punti_ieri": {
       "tipo": "HOME",
       "max": 10,
-      "fatti": 5,
+      "fatti": 8,
       "dettagli": [
         [
           "Fitness (Garmin)",
@@ -49,7 +49,7 @@
         ],
         [
           "Fisio & Piedi",
-          "+0 / 3 pt 🔴 (Dolore: 1/5)"
+          "+3 / 3 pt 🟢 (Dolore: 1/5)"
         ],
         [
           "Cura Foil",
@@ -872,9 +872,9 @@
         "rhr": 52.0,
         "sleep_h": 7.67,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 0,
+        "tipo": "Home"
       },
       {
         "date": "2026-11-30",
@@ -883,10 +883,10 @@
         "hrv": 104.6,
         "rhr": 51.0,
         "sleep_h": 6.84,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "weight": 103.0,
+        "pain": 1.0,
+        "points_pct": 30,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-01",
