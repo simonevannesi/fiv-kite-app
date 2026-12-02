@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at": "2026-12-01T19:00:51.910858+01:00",
-    "generated_display": "01/12/2026 19:00",
-    "today_iso": "2026-12-01",
-    "riccardo_synced": true,
-    "flavio_synced": true
+    "generated_at": "2026-12-02T05:52:52.389660+01:00",
+    "generated_display": "02/12/2026 05:52",
+    "today_iso": "2026-12-02",
+    "riccardo_synced": false,
+    "flavio_synced": false
   },
   "riccardo": {
     "oggi": {
       "data": "2026-12-01",
-      "synced_today": true,
+      "synced_today": false,
       "recovery": 63.0,
       "hrv": 85.1,
       "rhr": 54.0,
@@ -45,7 +45,7 @@
       "dettagli": [
         [
           "Fitness (Garmin)",
-          "+5 / 5 pt 🟢 (Palestra 1.07h completato)"
+          "+5 / 5 pt 🟢 (Palestra 1.66h completato)"
         ],
         [
           "Fisio & Piedi",
@@ -76,37 +76,37 @@
     },
     "attivita": {
       "palestra": {
-        "ieri_dur": 1.07,
+        "ieri_dur": 1.66,
         "ieri_km": 0.0,
-        "ieri_hr": 98,
-        "avg7": 1.05,
+        "ieri_hr": 105,
+        "avg7": 1.2,
         "n7": 4,
-        "sum_dur7": 4.19,
+        "sum_dur7": 4.79,
         "sum_km7": 0.0,
         "avg_km7": 0.0,
-        "sum_load7": 92,
-        "avg30": 1.08,
-        "n30": 17,
-        "sess_wk_30": 4.0,
-        "h_wk_30": 4.28,
+        "sum_load7": 121,
+        "avg30": 1.11,
+        "n30": 18,
+        "sess_wk_30": 4.2,
+        "h_wk_30": 4.66,
         "km_wk_30": 0.5,
-        "load_wk_30": 103,
-        "avg180": 1.15,
-        "n180": 58,
+        "load_wk_30": 115,
+        "avg180": 1.16,
+        "n180": 59,
         "sess_wk_180": 2.3,
         "km_wk_180": 0.1,
-        "load_wk_180": 50
+        "load_wk_180": 52
       },
       "acqua": {
         "ieri_dur": 0.0,
         "ieri_km": 0.0,
         "ieri_hr": null,
-        "avg7": 1.47,
-        "n7": 2,
-        "sum_dur7": 2.94,
-        "sum_km7": 93.5,
-        "avg_km7": 46.8,
-        "sum_load7": 121,
+        "avg7": 1.18,
+        "n7": 1,
+        "sum_dur7": 1.18,
+        "sum_km7": 33.3,
+        "avg_km7": 33.3,
+        "sum_load7": 4,
         "avg30": 1.71,
         "n30": 13,
         "sess_wk_30": 3.0,
@@ -120,9 +120,9 @@
         "load_wk_180": 93
       },
       "cardio": {
-        "ieri_dur": 1.52,
-        "ieri_km": 40.2,
-        "ieri_hr": 138,
+        "ieri_dur": 0.0,
+        "ieri_km": 0.0,
+        "ieri_hr": null,
         "avg7": 1.36,
         "n7": 4,
         "sum_dur7": 5.45,
@@ -149,11 +149,11 @@
             10
           ],
           "28gg": [
-            36,
-            236,
-            330,
-            84,
-            23
+            28,
+            217,
+            314,
+            68,
+            14
           ],
           "60gg": [
             78,
@@ -165,33 +165,21 @@
         }
       },
       "acwr": {
-        "ratio": 1.17,
-        "load_7gg": 517.8,
-        "load_28gg_wk": 443.5
+        "ratio": 1.05,
+        "load_7gg": 430.0,
+        "load_28gg_wk": 411.4
       },
       "blocco": {
         "label": "Casa",
         "start": "2026-11-27",
-        "days": 5,
+        "days": 6,
         "kite_km_tot": 0.0,
         "kite_km_day": 0.0,
-        "dry_h_tot": 5.9,
-        "dry_h_day": 1.18
+        "dry_h_tot": 7.5,
+        "dry_h_day": 1.25
       }
     },
     "history": [
-      {
-        "date": "2026-10-03",
-        "label": "03/10",
-        "recovery": 46.0,
-        "hrv": 91.4,
-        "rhr": 53.0,
-        "sleep_h": 7.61,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
-      },
       {
         "date": "2026-10-04",
         "label": "04/10",
@@ -895,6 +883,18 @@
         "hrv": 85.1,
         "rhr": 54.0,
         "sleep_h": 7.95,
+        "weight": null,
+        "pain": null,
+        "points_pct": null,
+        "tipo": null
+      },
+      {
+        "date": "2026-12-02",
+        "label": "02/12",
+        "recovery": null,
+        "hrv": null,
+        "rhr": null,
+        "sleep_h": null,
         "weight": null,
         "pain": null,
         "points_pct": null,
