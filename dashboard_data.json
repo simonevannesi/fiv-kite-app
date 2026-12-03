@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-03T13:03:50.967787+01:00",
-    "generated_display": "03/12/2026 13:03",
+    "generated_at": "2026-12-03T19:00:50.987098+01:00",
+    "generated_display": "03/12/2026 19:00",
     "today_iso": "2026-12-03",
     "riccardo_synced": true,
     "flavio_synced": true
@@ -41,11 +41,11 @@
     "punti_ieri": {
       "tipo": "HOME",
       "max": 10,
-      "fatti": 4,
+      "fatti": 9,
       "dettagli": [
         [
           "Fitness (Garmin)",
-          "0 / 5 pt 🔴 (Nessuna sessione fitness registrata)"
+          "+5 / 5 pt 🟢 (Palestra 1.02h completato)"
         ],
         [
           "Fisio & Piedi",
@@ -62,7 +62,7 @@
       ],
       "dolore": 1
     },
-    "trend_punti_7gg_pct": 20,
+    "trend_punti_7gg_pct": 70,
     "dolore_oggi": "1.0",
     "nota_dolore": null,
     "quiver": {
@@ -76,23 +76,23 @@
     },
     "attivita": {
       "palestra": {
-        "ieri_dur": 0.0,
+        "ieri_dur": 1.02,
         "ieri_km": 0.0,
-        "ieri_hr": null,
-        "avg7": 1.28,
-        "n7": 3,
-        "sum_dur7": 3.85,
+        "ieri_hr": 102,
+        "avg7": 1.22,
+        "n7": 4,
+        "sum_dur7": 4.87,
         "sum_km7": 0.0,
         "avg_km7": 0.0,
-        "sum_load7": 104,
-        "avg30": 1.1,
-        "n30": 16,
-        "sess_wk_30": 3.7,
-        "h_wk_30": 4.1,
+        "sum_load7": 110,
+        "avg30": 1.09,
+        "n30": 17,
+        "sess_wk_30": 4.0,
+        "h_wk_30": 4.34,
         "km_wk_30": 0.5,
-        "load_wk_30": 87,
-        "avg180": 1.16,
-        "n180": 59,
+        "load_wk_30": 89,
+        "avg180": 1.15,
+        "n180": 60,
         "sess_wk_180": 2.3,
         "km_wk_180": 0.1,
         "load_wk_180": 52
@@ -120,54 +120,54 @@
         "load_wk_180": 90
       },
       "cardio": {
-        "ieri_dur": 0.0,
-        "ieri_km": 0.0,
-        "ieri_hr": null,
-        "avg7": 1.23,
-        "n7": 3,
-        "sum_dur7": 3.7,
-        "sum_km7": 78.2,
-        "avg_km7": 26.1,
-        "sum_load7": 182,
-        "avg30": 1.33,
-        "n30": 9,
-        "sess_wk_30": 2.1,
-        "h_wk_30": 2.79,
-        "km_wk_30": 70.2,
-        "load_wk_30": 158,
+        "ieri_dur": 1.15,
+        "ieri_km": 30.6,
+        "ieri_hr": 138,
+        "avg7": 1.21,
+        "n7": 4,
+        "sum_dur7": 4.85,
+        "sum_km7": 108.8,
+        "avg_km7": 27.2,
+        "sum_load7": 222,
+        "avg30": 1.31,
+        "n30": 10,
+        "sess_wk_30": 2.3,
+        "h_wk_30": 3.05,
+        "km_wk_30": 77.3,
+        "load_wk_30": 167,
         "avg180": 1.11,
-        "n180": 25,
+        "n180": 26,
         "sess_wk_180": 1.0,
-        "km_wk_180": 23.8,
-        "load_wk_180": 103,
+        "km_wk_180": 25.0,
+        "load_wk_180": 104,
         "zones": {
           "7gg": [
-            12,
-            90,
-            87,
+            16,
+            127,
+            113,
             31,
             0
           ],
           "28gg": [
-            28,
-            217,
-            314,
-            68,
+            33,
+            254,
+            341,
+            69,
             14
           ],
           "60gg": [
-            78,
-            348,
-            464,
+            83,
+            386,
+            491,
             214,
             87
           ]
         }
       },
       "acwr": {
-        "ratio": 0.7,
-        "load_7gg": 285.8,
-        "load_28gg_wk": 406.1
+        "ratio": 0.8,
+        "load_7gg": 332.2,
+        "load_28gg_wk": 417.7
       },
       "blocco": {
         "label": "Casa",
@@ -175,8 +175,8 @@
         "days": 7,
         "kite_km_tot": 0.0,
         "kite_km_day": 0.0,
-        "dry_h_tot": 7.5,
-        "dry_h_day": 1.07
+        "dry_h_tot": 9.7,
+        "dry_h_day": 1.39
       }
     },
     "history": [
@@ -1704,8 +1704,8 @@
         "rhr": 59,
         "sleep_h": 7.87,
         "sleep_score": 65,
-        "activity_h": 0,
-        "activity_desc": ""
+        "activity_h": 1.22,
+        "activity_desc": "Palestra 1.22h"
       }
     ]
   }
