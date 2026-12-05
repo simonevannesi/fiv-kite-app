@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T19:24:05.897992+01:00",
-    "generated_display": "04/12/2026 19:24",
-    "today_iso": "2026-12-04",
-    "riccardo_synced": true,
-    "flavio_synced": true
+    "generated_at": "2026-12-05T01:39:56.537427+01:00",
+    "generated_display": "05/12/2026 01:39",
+    "today_iso": "2026-12-05",
+    "riccardo_synced": false,
+    "flavio_synced": false
   },
   "riccardo": {
     "oggi": {
       "data": "2026-12-04",
-      "synced_today": true,
+      "synced_today": false,
       "recovery": 79.0,
       "hrv": 98.9,
       "rhr": 50.0,
@@ -45,7 +45,7 @@
       "dettagli": [
         [
           "Fitness (Garmin)",
-          "+5 / 5 pt 🟢 (Palestra 1.07h completato)"
+          "+5 / 5 pt 🟢 (Palestra 1.27h completato)"
         ],
         [
           "Fisio & Piedi",
@@ -76,26 +76,26 @@
     },
     "attivita": {
       "palestra": {
-        "ieri_dur": 1.07,
+        "ieri_dur": 1.27,
         "ieri_km": 0.0,
-        "ieri_hr": 104,
-        "avg7": 1.19,
-        "n7": 5,
-        "sum_dur7": 5.94,
+        "ieri_hr": 103,
+        "avg7": 1.2,
+        "n7": 6,
+        "sum_dur7": 7.21,
         "sum_km7": 0.0,
         "avg_km7": 0.0,
-        "sum_load7": 129,
+        "sum_load7": 174,
         "avg30": 1.1,
         "n30": 17,
         "sess_wk_30": 4.0,
-        "h_wk_30": 4.37,
+        "h_wk_30": 4.38,
         "km_wk_30": 0.5,
-        "load_wk_30": 80,
-        "avg180": 1.15,
-        "n180": 60,
-        "sess_wk_180": 2.3,
+        "load_wk_30": 86,
+        "avg180": 1.16,
+        "n180": 61,
+        "sess_wk_180": 2.4,
         "km_wk_180": 0.1,
-        "load_wk_180": 51
+        "load_wk_180": 52
       },
       "acqua": {
         "ieri_dur": 0.0,
@@ -113,22 +113,22 @@
         "h_wk_30": 5.18,
         "km_wk_30": 156.0,
         "load_wk_30": 182,
-        "avg180": 1.81,
-        "n180": 54,
+        "avg180": 1.8,
+        "n180": 53,
         "sess_wk_180": 2.1,
-        "km_wk_180": 114.1,
+        "km_wk_180": 111.2,
         "load_wk_180": 89
       },
       "cardio": {
         "ieri_dur": 0.0,
         "ieri_km": 0.0,
         "ieri_hr": null,
-        "avg7": 1.21,
-        "n7": 4,
-        "sum_dur7": 4.85,
-        "sum_km7": 108.8,
-        "avg_km7": 27.2,
-        "sum_load7": 222,
+        "avg7": 1.17,
+        "n7": 3,
+        "sum_dur7": 3.52,
+        "sum_km7": 73.1,
+        "avg_km7": 24.4,
+        "sum_load7": 150,
         "avg30": 1.33,
         "n30": 9,
         "sess_wk_30": 2.1,
@@ -142,17 +142,17 @@
         "load_wk_180": 104,
         "zones": {
           "7gg": [
+            11,
+            97,
+            84,
             16,
-            127,
-            113,
-            31,
             0
           ],
           "28gg": [
-            33,
-            254,
-            341,
-            69,
+            30,
+            236,
+            250,
+            67,
             14
           ],
           "60gg": [
@@ -165,33 +165,21 @@
         }
       },
       "acwr": {
-        "ratio": 0.83,
-        "load_7gg": 350.7,
-        "load_28gg_wk": 422.3
+        "ratio": 0.79,
+        "load_7gg": 324.4,
+        "load_28gg_wk": 410.0
       },
       "blocco": {
         "label": "Casa",
         "start": "2026-11-27",
-        "days": 8,
+        "days": 9,
         "kite_km_tot": 0.0,
         "kite_km_day": 0.0,
-        "dry_h_tot": 10.8,
-        "dry_h_day": 1.35
+        "dry_h_tot": 12.1,
+        "dry_h_day": 1.34
       }
     },
     "history": [
-      {
-        "date": "2026-10-06",
-        "label": "06/10",
-        "recovery": 35.0,
-        "hrv": 83.6,
-        "rhr": 58.0,
-        "sleep_h": 6.41,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
-      },
       {
         "date": "2026-10-07",
         "label": "07/10",
@@ -895,6 +883,18 @@
         "hrv": 98.9,
         "rhr": 50.0,
         "sleep_h": 6.06,
+        "weight": null,
+        "pain": null,
+        "points_pct": null,
+        "tipo": null
+      },
+      {
+        "date": "2026-12-05",
+        "label": "05/12",
+        "recovery": null,
+        "hrv": null,
+        "rhr": null,
+        "sleep_h": null,
         "weight": null,
         "pain": null,
         "points_pct": null,
