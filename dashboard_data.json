@@ -1,33 +1,33 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T00:51:28.817886+01:00",
-    "generated_display": "06/12/2026 00:51",
+    "generated_at": "2026-12-06T14:30:14.955541+01:00",
+    "generated_display": "06/12/2026 14:30",
     "today_iso": "2026-12-06",
-    "riccardo_synced": false,
-    "flavio_synced": false
+    "riccardo_synced": true,
+    "flavio_synced": true
   },
   "riccardo": {
     "oggi": {
-      "data": "2026-12-05",
-      "synced_today": false,
-      "recovery": 51.0,
-      "hrv": 86.6,
-      "rhr": 54.0,
-      "sleep_h": 7.54,
-      "bed_time": "23:46",
-      "wake_time": "08:04",
-      "hrv_baseline": 95.4,
-      "hrv_baseline_low": 86.9,
+      "data": "2026-12-06",
+      "synced_today": true,
+      "recovery": 50.0,
+      "hrv": 87.3,
+      "rhr": 56.0,
+      "sleep_h": 7.41,
+      "bed_time": "23:44",
+      "wake_time": "07:59",
+      "hrv_baseline": 95.5,
+      "hrv_baseline_low": 87.0,
       "hrv_baseline_high": 104.7,
-      "hrv_red_low": 79.2,
-      "hrv_trend7_low": 89.6,
-      "hrv_3gg": 94.6,
-      "hrv_7gg": 94.2,
-      "sonno_7gg": 7.5,
-      "recovery_baseline": 64.6,
-      "rhr_baseline": 53.9,
-      "rhr_sd_60": 3.18,
-      "resp_rate": 12.9,
+      "hrv_red_low": 79.3,
+      "hrv_trend7_low": 89.7,
+      "hrv_3gg": 90.9,
+      "hrv_7gg": 92.0,
+      "sonno_7gg": 7.46,
+      "recovery_baseline": 64.0,
+      "rhr_baseline": 53.8,
+      "rhr_sd_60": 3.14,
+      "resp_rate": 12.7,
       "resp_rate_baseline": 12.9
     },
     "peso": {
@@ -45,7 +45,7 @@
       "dettagli": [
         [
           "Fitness (Garmin)",
-          "+5 / 5 pt 🟢 (Palestra 1.27h completato)"
+          "+5 / 5 pt 🟢 (Sirolo Ciclismo 1.37h completato)"
         ],
         [
           "Fisio & Piedi",
@@ -76,9 +76,9 @@
     },
     "attivita": {
       "palestra": {
-        "ieri_dur": 1.27,
+        "ieri_dur": 0.0,
         "ieri_km": 0.0,
-        "ieri_hr": 103,
+        "ieri_hr": null,
         "avg7": 1.2,
         "n7": 6,
         "sum_dur7": 7.21,
@@ -891,10 +891,10 @@
       {
         "date": "2026-12-06",
         "label": "06/12",
-        "recovery": null,
-        "hrv": null,
-        "rhr": null,
-        "sleep_h": null,
+        "recovery": 50.0,
+        "hrv": 87.3,
+        "rhr": 56.0,
+        "sleep_h": 7.41,
         "weight": null,
         "pain": null,
         "points_pct": null,
@@ -906,60 +906,60 @@
     "disponibile": true,
     "synced_today": true,
     "oggi": {
-      "data": "2026-12-05",
+      "data": "2026-12-06",
       "synced_today": true,
       "hrv": {
-        "val": 50,
+        "val": 38,
         "baseline_low": 47,
         "baseline_high": 58,
-        "weekly": 50,
+        "weekly": 48,
         "status": "BALANCED",
-        "ln_baseline": 49.4,
-        "ln_low": 45.5,
-        "ln_high": 53.8,
-        "ln_red_low": 41.8,
-        "ln_trend7_low": 46.7,
-        "hrv_7gg_ln": 50.1
+        "ln_baseline": 49.2,
+        "ln_low": 45.0,
+        "ln_high": 53.7,
+        "ln_red_low": 41.3,
+        "ln_trend7_low": 46.4,
+        "hrv_7gg_ln": 48.2
       },
       "rhr": {
-        "val": 54,
-        "baseline_30gg": 55.4,
-        "baseline_7gg": 55.3,
-        "sd_60gg": 2.13
+        "val": 59,
+        "baseline_30gg": 55.3,
+        "baseline_7gg": 54.9,
+        "sd_60gg": 2.11
       },
       "sonno": {
-        "ore": 6.8,
-        "score": 79,
+        "ore": 7.37,
+        "score": 78,
         "qual": "FAIR",
         "baseline_ore_30gg": 7.38,
         "baseline_score_30gg": 79,
-        "baseline_ore_7gg": 7.86,
+        "baseline_ore_7gg": 7.56,
         "baseline_score_7gg": 81
       },
       "resp_rate": {
-        "val": 13.0,
+        "val": 14.0,
         "baseline_30gg": 13.3
       }
     },
     "attivita": {
       "palestra": {
-        "ieri_dur": 1.22,
+        "ieri_dur": 1.25,
         "ieri_km": 0.0,
-        "ieri_hr": 89,
-        "avg7": 1.26,
+        "ieri_hr": 106,
+        "avg7": 1.23,
         "n7": 6,
-        "sum_dur7": 7.58,
+        "sum_dur7": 7.36,
         "sum_km7": 0.0,
         "avg_km7": 0.0,
-        "sum_load7": 62,
-        "avg30": 1.28,
+        "sum_load7": 64,
+        "avg30": 1.27,
         "n30": 16,
         "sess_wk_30": 3.7,
-        "h_wk_30": 4.78,
+        "h_wk_30": 4.75,
         "km_wk_30": 0.0,
-        "load_wk_30": 36,
+        "load_wk_30": 35,
         "avg180": 1.29,
-        "n180": 27,
+        "n180": 28,
         "sess_wk_180": 1.1,
         "km_wk_180": 0.0,
         "load_wk_180": 9
@@ -987,9 +987,9 @@
         "load_wk_180": 57
       },
       "cardio": {
-        "ieri_dur": 0.75,
+        "ieri_dur": 0.0,
         "ieri_km": 0.0,
-        "ieri_hr": 127,
+        "ieri_hr": null,
         "avg7": 0.71,
         "n7": 2,
         "sum_dur7": 1.42,
@@ -1023,41 +1023,30 @@
             0
           ],
           "60gg": [
-            90,
-            379,
-            237,
-            185,
+            84,
+            346,
+            187,
+            184,
             0
           ]
         }
       },
       "acwr": {
         "ratio": 0.31,
-        "load_7gg": 118.0,
-        "load_28gg_wk": 382.6
+        "load_7gg": 120.0,
+        "load_28gg_wk": 381.6
       },
       "blocco": {
         "label": "Casa",
         "start": "2026-11-27",
-        "days": 9,
+        "days": 10,
         "kite_km_tot": 0.0,
         "kite_km_day": 0.0,
-        "dry_h_tot": 10.2,
-        "dry_h_day": 1.13
+        "dry_h_tot": 11.5,
+        "dry_h_day": 1.15
       }
     },
     "history": [
-      {
-        "date": "2026-10-07",
-        "label": "07/10",
-        "hrv": 54,
-        "hrv_status": "NONE",
-        "rhr": 55,
-        "sleep_h": 8.47,
-        "sleep_score": 90,
-        "activity_h": 0,
-        "activity_desc": ""
-      },
       {
         "date": "2026-10-08",
         "label": "08/10",
@@ -1706,6 +1695,17 @@
         "sleep_score": 79,
         "activity_h": 1.25,
         "activity_desc": "Palestra 1.25h"
+      },
+      {
+        "date": "2026-12-06",
+        "label": "06/12",
+        "hrv": 38,
+        "hrv_status": "BALANCED",
+        "rhr": 59,
+        "sleep_h": 7.37,
+        "sleep_score": 78,
+        "activity_h": 0,
+        "activity_desc": ""
       }
     ]
   }
