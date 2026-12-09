@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-09T14:00:55.890390+01:00",
-    "generated_display": "09/12/2026 14:00",
+    "generated_at": "2026-12-09T19:05:08.175281+01:00",
+    "generated_display": "09/12/2026 19:05",
     "today_iso": "2026-12-09",
     "riccardo_synced": true,
     "flavio_synced": true
@@ -1704,8 +1704,8 @@
         "rhr": 56,
         "sleep_h": 8.57,
         "sleep_score": 83,
-        "activity_h": 0,
-        "activity_desc": ""
+        "activity_h": 1.65,
+        "activity_desc": "Acqua 1.65h"
       }
     ]
   }
