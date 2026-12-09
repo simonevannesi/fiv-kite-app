@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at": "2026-12-08T22:35:46.983854+01:00",
-    "generated_display": "08/12/2026 22:35",
-    "today_iso": "2026-12-08",
-    "riccardo_synced": true,
-    "flavio_synced": true
+    "generated_at": "2026-12-09T04:15:55.061820+01:00",
+    "generated_display": "09/12/2026 04:15",
+    "today_iso": "2026-12-09",
+    "riccardo_synced": false,
+    "flavio_synced": false
   },
   "riccardo": {
     "oggi": {
       "data": "2026-12-08",
-      "synced_today": true,
+      "synced_today": false,
       "recovery": 63.0,
       "hrv": 90.9,
       "rhr": 54.0,
@@ -79,12 +79,12 @@
         "ieri_dur": 0.0,
         "ieri_km": 0.0,
         "ieri_hr": null,
-        "avg7": 1.25,
-        "n7": 4,
-        "sum_dur7": 5.02,
+        "avg7": 1.12,
+        "n7": 3,
+        "sum_dur7": 3.36,
         "sum_km7": 0.0,
         "avg_km7": 0.0,
-        "sum_load7": 124,
+        "sum_load7": 71,
         "avg30": 1.11,
         "n30": 15,
         "sess_wk_30": 3.5,
@@ -98,26 +98,26 @@
         "load_wk_180": 52
       },
       "acqua": {
-        "ieri_dur": 0.0,
-        "ieri_km": 0.0,
-        "ieri_hr": null,
-        "avg7": 0.0,
-        "n7": 0,
-        "sum_dur7": 0.0,
-        "sum_km7": 0.0,
-        "avg_km7": 0.0,
-        "sum_load7": 0,
-        "avg30": 1.71,
-        "n30": 13,
-        "sess_wk_30": 3.0,
-        "h_wk_30": 5.18,
-        "km_wk_30": 156.0,
-        "load_wk_30": 182,
-        "avg180": 1.8,
-        "n180": 50,
-        "sess_wk_180": 1.9,
-        "km_wk_180": 104.0,
-        "load_wk_180": 88
+        "ieri_dur": 0.78,
+        "ieri_km": 19.7,
+        "ieri_hr": 115,
+        "avg7": 0.78,
+        "n7": 1,
+        "sum_dur7": 0.78,
+        "sum_km7": 19.7,
+        "avg_km7": 19.7,
+        "sum_load7": 222,
+        "avg30": 1.64,
+        "n30": 14,
+        "sess_wk_30": 3.3,
+        "h_wk_30": 5.36,
+        "km_wk_30": 160.6,
+        "load_wk_30": 233,
+        "avg180": 1.78,
+        "n180": 51,
+        "sess_wk_180": 2.0,
+        "km_wk_180": 104.8,
+        "load_wk_180": 96
       },
       "cardio": {
         "ieri_dur": 0.0,
@@ -165,33 +165,21 @@
         }
       },
       "acwr": {
-        "ratio": 0.58,
-        "load_7gg": 251.2,
-        "load_28gg_wk": 430.8
+        "ratio": 0.89,
+        "load_7gg": 419.3,
+        "load_28gg_wk": 472.9
       },
       "blocco": {
         "label": "Casa",
         "start": "2026-11-27",
-        "days": 12,
-        "kite_km_tot": 0.0,
-        "kite_km_day": 0.0,
+        "days": 13,
+        "kite_km_tot": 19.7,
+        "kite_km_day": 1.5,
         "dry_h_tot": 13.4,
-        "dry_h_day": 1.12
+        "dry_h_day": 1.03
       }
     },
     "history": [
-      {
-        "date": "2026-10-10",
-        "label": "10/10",
-        "recovery": 77.0,
-        "hrv": 108.1,
-        "rhr": 54.0,
-        "sleep_h": 7.32,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
-      },
       {
         "date": "2026-10-11",
         "label": "11/10",
@@ -895,6 +883,18 @@
         "hrv": 90.9,
         "rhr": 54.0,
         "sleep_h": 5.72,
+        "weight": null,
+        "pain": null,
+        "points_pct": null,
+        "tipo": null
+      },
+      {
+        "date": "2026-12-09",
+        "label": "09/12",
+        "recovery": null,
+        "hrv": null,
+        "rhr": null,
+        "sleep_h": null,
         "weight": null,
         "pain": null,
         "points_pct": null,
