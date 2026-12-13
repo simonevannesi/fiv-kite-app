@@ -631,6 +631,8 @@
 
   <script>
     const ATHLETE_MODE = 'coach'; // 'coach' | 'riccardo' | 'flavio'
+    // Ogni app legge solo il proprio file: il coach vede entrambi, l'atleta solo se stesso
+    const DATA_FILE = ATHLETE_MODE === 'coach' ? 'dashboard_data.json' : `dashboard_${ATHLETE_MODE}.json`;
     let globalData = null;
     let charts = {};
 
@@ -722,7 +724,7 @@
 
     async function fetchJsonData() {
       // 1. Direct fetch with cache-busting timestamp (instant, works everywhere including github.io)
-      const localCandidates = ['./dashboard_data.json', './data/dashboard_data.json', '../data/dashboard_data.json'];
+      const localCandidates = [`./${DATA_FILE}`, `./data/${DATA_FILE}`, `../data/${DATA_FILE}`];
       for (const path of localCandidates) {
         try {
           const res = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
@@ -741,7 +743,7 @@
         return null;
       }
 
-      const apiUrl = 'https://api.github.com/repos/simonevannesi/Coaching_FIV/contents/data/dashboard_data.json?ref=main&_=' + Date.now();
+      const apiUrl = `https://api.github.com/repos/simonevannesi/Coaching_FIV/contents/data/${DATA_FILE}?ref=main&_=` + Date.now();
       const res = await fetch(apiUrl, {
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -785,89 +787,7 @@
       const isDataFromToday = (d.meta.today_iso === realTodayIso);
       document.getElementById('last-updated').textContent = `Desk: ${d.meta.generated_display}` + (isDataFromToday ? '' : ' • Dati precedenti');
 
-      // ================= RICCARDO =================
-      const ric = d.riccardo;
-      const ro = ric.oggi || {};
-
-      // Fallback robusto da storico per Riccardo se per qualsiasi motivo oggi è vuoto
-      if (ro.recovery === null && ro.hrv === null && Array.isArray(ric.history) && ric.history.length > 0) {
-        for (let i = ric.history.length - 1; i >= 0; i--) {
-          const rh = ric.history[i];
-          if (rh.recovery !== null || rh.hrv !== null) {
-            ro.recovery = rh.recovery;
-            ro.hrv = rh.hrv;
-            ro.rhr = rh.rhr;
-            ro.sleep_h = rh.sleep_h;
-            if (!ro.data) ro.data = rh.date;
-            break;
-          }
-        }
-      }
-
-      const ricIsToday = (ro.data === realTodayIso && ro.synced_today === true);
-      const ricDateTag = fmtTag(ro.data);
-      const ricBadge = document.getElementById('ric-sync-badge');
-      if (ricIsToday) {
-        ricBadge.className = 'sync-badge badge-green';
-        ricBadge.textContent = `Whoop Sync ✓ (Oggi ${ricDateTag})`;
-      } else {
-        ricBadge.className = 'sync-badge badge-amber';
-        ricBadge.textContent = `⏳ Dati ${ricDateTag} (Attesa ${fmtTag(realTodayIso)})`;
-      }
-
-      // HRV (Whoop): Standard Pro Plews & Buchheit su ln(RMSSD) 60gg (SWC = ±0.75 SD, Red = -1.5 SD)
-      const hrv = ro.hrv;
-      const baseHrv = ro.hrv_baseline || 95.8;
-      const lowHrv = ro.hrv_baseline_low || (baseHrv * 0.91);
-      const highHrv = ro.hrv_baseline_high || (baseHrv * 1.09);
-      const redHrv = ro.hrv_red_low || (lowHrv * 0.88);
-      const hPct = (hrv !== null && baseHrv) ? Math.round(((hrv - baseHrv) / baseHrv) * 100) : null;
-      document.getElementById('ric-hrv-val').textContent = hPct !== null ? `${hPct > 0 ? '+' : ''}${hPct}%` : 'N/D';
-      let hrvColor = 'green';
-      if (hrv !== null) {
-        if (hrv < redHrv) {
-          hrvColor = 'red';
-        } else if (hrv < lowHrv || hrv > (highHrv * 1.25)) {
-          hrvColor = 'amber';
-        } else {
-          hrvColor = 'green';
-        }
-      }
-      setDot('ric-hrv-dot', hrvColor);
-      document.getElementById('ric-hrv-sub').textContent = `${hrv !== null ? hrv.toFixed(1) : '--'} ms | Range: ${Math.round(lowHrv)}–${Math.round(highHrv)} ms`;
-
-      // RHR (Whoop): Soglie su SD individuale 60gg (+0.75 SD giallo / +1.5 SD rosso; negativo = sempre verde)
-      const rRhr = ro.rhr;
-      const rRhrBase = ro.rhr_baseline || 52.5;
-      const rRhrSd = ro.rhr_sd_60 || 2.0;
-      const rRhrAmberThr = +(0.75 * rRhrSd).toFixed(1);
-      const rRhrRedThr = +(1.50 * rRhrSd).toFixed(1);
-      const rRhrDelta = (rRhr !== null && rRhr !== undefined && rRhrBase) ? +(rRhr - rRhrBase).toFixed(1) : null;
-      document.getElementById('ric-rhr-val').textContent = rRhrDelta !== null ? `${rRhrDelta > 0 ? '+' : ''}${rRhrDelta} bpm` : 'N/D';
-      const ricRhrColor = rRhrDelta === null ? 'amber' : (rRhrDelta <= rRhrAmberThr ? 'green' : (rRhrDelta <= rRhrRedThr ? 'amber' : 'red'));
-      setDot('ric-rhr-dot', ricRhrColor);
-      document.getElementById('ric-rhr-sub').textContent = `${rRhr !== null && rRhr !== undefined ? Math.round(rRhr) : '--'} bpm | Media 60gg: ${rRhrBase} bpm`;
-
-      // Sleep (Whoop): >= 6.0h verde, 5.0-5.99h giallo, < 5.0h rosso (allineato al banner)
-      const slp = ro.sleep_h;
-      document.getElementById('ric-slp-val').textContent = slp !== null ? `${slp.toFixed(2)}h` : 'N/D';
-      setDot('ric-slp-dot', slp >= 6.0 ? 'green' : (slp >= 5.0 ? 'amber' : 'red'));
-      document.getElementById('ric-slp-sub').textContent = `${ro.bed_time} ➔ ${ro.wake_time} (Base 60gg: 7.4h)`;
-
-      // Riccardo Pain & Silent Respiratory Rate Alert
-      const pi = ric.punti_ieri;
-      const dol = pi && pi.dolore ? pi.dolore : (ric.dolore_oggi ? parseFloat(ric.dolore_oggi) : 1);
-      const ricAlert = document.getElementById('ric-alert-box');
-      let ricAlertsHtml = '';
-      if (dol >= 3) {
-        ricAlertsHtml += `<div class="alert-banner alert-red">⚠️ <b>Attenzione Dolore Plantare:</b> Segnalato livello <b>${dol}/5</b> nell'ultimo log.</div>`;
-      }
-      if (ro.resp_rate && ro.resp_rate_baseline && (ro.resp_rate - ro.resp_rate_baseline) >= 1.5) {
-        const rrD = +(ro.resp_rate - ro.resp_rate_baseline).toFixed(1);
-        ricAlertsHtml += `<div class="alert-banner alert-red">🫁 <b>Allerta Respirazione Notturna:</b> ${ro.resp_rate} atti/min (<b>+${rrD}</b> vs base ${ro.resp_rate_baseline}) — possibile stress virale/infezione latente.</div>`;
-      }
-      ricAlert.innerHTML = ricAlertsHtml;
-
+      // ================= HELPER CONDIVISI (Riccardo + Flavio) =================
       // Helper condiviso: Stato Fisiologico & Gestione Carico per fase calendario (solo fisiologia, zero indicazioni tecniche)
       function buildPhaseDirective(athlete, phaseRaw, statusType, ctx) {
         const p = String(phaseRaw || 'Raduno').toUpperCase();
@@ -967,59 +887,6 @@
           }
         }
         return streak;
-      }
-
-      // Direttiva Scientifica Riccardo (lnRMSSD 60gg + RHR SD individuale + Trend 7gg Plews 2013)
-      const rDol = dol !== null ? dol : 1;
-      const rHrv = hrv;
-      const rSlp = slp;
-      const rRhrValNum = rRhrDelta !== null ? rRhrDelta : 0;
-      const ricPhase = (ric.attivita && ric.attivita.blocco && ric.attivita.blocco.label) || 'Raduno';
-      const rTrend7Low = ro.hrv_trend7_low || (baseHrv * 0.94);
-      const rTrend7Depressed = (ro.hrv_7gg !== null && ro.hrv_7gg !== undefined && ro.hrv_7gg < rTrend7Low);
-
-      const rHrvRed = (rHrv !== null && rHrv < redHrv);
-      const rHrvAmber = (rHrv !== null && (rHrv < lowHrv || rHrv > (highHrv * 1.25)));
-      const rIsRed = (rDol >= 4) || rHrvRed || (rSlp !== null && rSlp < 5.0) || (rRhrValNum > rRhrRedThr);
-      const rOnlyMetabolicAmber = !rIsRed && !rHrvAmber && !rTrend7Depressed && (rDol < 3) && (rSlp === null || rSlp >= 6.0) && (rRhrValNum > rRhrAmberThr);
-      const rIsAmber = !rIsRed && (rHrvAmber || rTrend7Depressed || (rDol >= 3) || (rSlp !== null && rSlp < 6.0) || (rRhrValNum > rRhrAmberThr));
-
-      const rStreak = countConsecYellow(ric.history, (h) => {
-        if (!h) return false;
-        const hLow = (h.hrv !== null && h.hrv < lowHrv);
-        const rHigh = (h.rhr !== null && (h.rhr - rRhrBase) > rRhrAmberThr);
-        const sLow = (h.sleep_h !== null && h.sleep_h < 6.0);
-        return hLow || rHigh || sLow;
-      }, rIsAmber);
-
-      const rReasons = [];
-      if (rDol >= 3) rReasons.push(`Dolore plantare ${rDol}/5`);
-      if (rHrvRed) rReasons.push(`Crollo HRV < -1.5 SD (${hPct}%)`);
-      else if (rHrvAmber) rReasons.push(`HRV fuori SWC (${hPct > 0 ? '+' : ''}${hPct}%)`);
-      if (rTrend7Depressed) rReasons.push(`Media HRV 7gg sotto -0.5 SD (${ro.hrv_7gg} < ${rTrend7Low} ms)`);
-      if (rSlp !== null && rSlp < 6.0) rReasons.push(`Sonno ${rSlp}h`);
-      if (rRhrValNum > rRhrAmberThr) rReasons.push(`RHR +${rRhrValNum} bpm (> +${rRhrAmberThr})`);
-
-      const rStatus = rIsRed ? 'red' : (rOnlyMetabolicAmber ? 'metabolic_amber' : (rIsAmber ? 'amber' : 'green'));
-      const rDir = buildPhaseDirective('riccardo', ricPhase, rStatus, {
-        hrvPct: hPct, rhrDelta: rRhrValNum, reasons: rReasons, consecYellow: rStreak, painAlert: rDol >= 3
-      });
-      let rDayColor = rDir.color;
-      let rDayTitle = rDir.title;
-      let rDayDesc = rDir.desc;
-
-      if (!ricIsToday) {
-        rDayDesc = `<span style="color:#fcd34d;">⚠️ <b>In attesa del sync Whoop di oggi (${fmtTag(realTodayIso)}):</b> i dati e la direttiva sottostanti sono riferiti a ieri (${ricDateTag}).</span><br>` + rDayDesc;
-      }
-
-      const ricBannerEl = document.getElementById('ric-readiness-banner');
-      if (ricBannerEl) {
-        ricBannerEl.innerHTML = `
-          <div class="readiness-banner banner-${rDayColor}">
-            <div class="readiness-title">${rDayTitle}</div>
-            <div class="readiness-desc">${rDayDesc}</div>
-          </div>
-        `;
       }
 
       // Helper condiviso per Matrice Carichi (Palestra=sessioni, Cardio=ore, Acqua=km)
@@ -1155,6 +1022,147 @@
         }
       }
 
+      // ================= RICCARDO =================
+      if (ATHLETE_MODE !== 'flavio') {  // app Flavio: sezione Riccardo non renderizzata
+      const ric = d.riccardo;
+      const ro = ric.oggi || {};
+
+      // Fallback robusto da storico per Riccardo se per qualsiasi motivo oggi è vuoto
+      if (ro.recovery === null && ro.hrv === null && Array.isArray(ric.history) && ric.history.length > 0) {
+        for (let i = ric.history.length - 1; i >= 0; i--) {
+          const rh = ric.history[i];
+          if (rh.recovery !== null || rh.hrv !== null) {
+            ro.recovery = rh.recovery;
+            ro.hrv = rh.hrv;
+            ro.rhr = rh.rhr;
+            ro.sleep_h = rh.sleep_h;
+            if (!ro.data) ro.data = rh.date;
+            break;
+          }
+        }
+      }
+
+      const ricIsToday = (ro.data === realTodayIso && ro.synced_today === true);
+      const ricDateTag = fmtTag(ro.data);
+      const ricBadge = document.getElementById('ric-sync-badge');
+      if (ricIsToday) {
+        ricBadge.className = 'sync-badge badge-green';
+        ricBadge.textContent = `Whoop Sync ✓ (Oggi ${ricDateTag})`;
+      } else {
+        ricBadge.className = 'sync-badge badge-amber';
+        ricBadge.textContent = `⏳ Dati ${ricDateTag} (Attesa ${fmtTag(realTodayIso)})`;
+      }
+
+      // HRV (Whoop): Standard Pro Plews & Buchheit su ln(RMSSD) 60gg (SWC = ±0.75 SD, Red = -1.5 SD)
+      const hrv = ro.hrv;
+      const baseHrv = ro.hrv_baseline || 95.8;
+      const lowHrv = ro.hrv_baseline_low || (baseHrv * 0.91);
+      const highHrv = ro.hrv_baseline_high || (baseHrv * 1.09);
+      const redHrv = ro.hrv_red_low || (lowHrv * 0.88);
+      const hPct = (hrv !== null && baseHrv) ? Math.round(((hrv - baseHrv) / baseHrv) * 100) : null;
+      document.getElementById('ric-hrv-val').textContent = hPct !== null ? `${hPct > 0 ? '+' : ''}${hPct}%` : 'N/D';
+      let hrvColor = 'green';
+      if (hrv !== null) {
+        if (hrv < redHrv) {
+          hrvColor = 'red';
+        } else if (hrv < lowHrv || hrv > (highHrv * 1.25)) {
+          hrvColor = 'amber';
+        } else {
+          hrvColor = 'green';
+        }
+      }
+      setDot('ric-hrv-dot', hrvColor);
+      document.getElementById('ric-hrv-sub').textContent = `${hrv !== null ? hrv.toFixed(1) : '--'} ms | Range: ${Math.round(lowHrv)}–${Math.round(highHrv)} ms`;
+
+      // RHR (Whoop): Soglie su SD individuale 60gg (+0.75 SD giallo / +1.5 SD rosso; negativo = sempre verde)
+      const rRhr = ro.rhr;
+      const rRhrBase = ro.rhr_baseline || 52.5;
+      const rRhrSd = ro.rhr_sd_60 || 2.0;
+      const rRhrAmberThr = +(0.75 * rRhrSd).toFixed(1);
+      const rRhrRedThr = +(1.50 * rRhrSd).toFixed(1);
+      const rRhrDelta = (rRhr !== null && rRhr !== undefined && rRhrBase) ? +(rRhr - rRhrBase).toFixed(1) : null;
+      document.getElementById('ric-rhr-val').textContent = rRhrDelta !== null ? `${rRhrDelta > 0 ? '+' : ''}${rRhrDelta} bpm` : 'N/D';
+      const ricRhrColor = rRhrDelta === null ? 'amber' : (rRhrDelta <= rRhrAmberThr ? 'green' : (rRhrDelta <= rRhrRedThr ? 'amber' : 'red'));
+      setDot('ric-rhr-dot', ricRhrColor);
+      document.getElementById('ric-rhr-sub').textContent = `${rRhr !== null && rRhr !== undefined ? Math.round(rRhr) : '--'} bpm | Media 60gg: ${rRhrBase} bpm`;
+
+      // Sleep (Whoop): >= 6.0h verde, 5.0-5.99h giallo, < 5.0h rosso (allineato al banner)
+      const slp = ro.sleep_h;
+      document.getElementById('ric-slp-val').textContent = slp !== null ? `${slp.toFixed(2)}h` : 'N/D';
+      setDot('ric-slp-dot', slp >= 6.0 ? 'green' : (slp >= 5.0 ? 'amber' : 'red'));
+      document.getElementById('ric-slp-sub').textContent = `${ro.bed_time} ➔ ${ro.wake_time} (Base 60gg: 7.4h)`;
+
+      // Riccardo Pain & Silent Respiratory Rate Alert
+      const pi = ric.punti_ieri;
+      const dol = pi && pi.dolore ? pi.dolore : (ric.dolore_oggi ? parseFloat(ric.dolore_oggi) : 1);
+      const ricAlert = document.getElementById('ric-alert-box');
+      let ricAlertsHtml = '';
+      if (dol >= 3) {
+        ricAlertsHtml += `<div class="alert-banner alert-red">⚠️ <b>Attenzione Dolore Plantare:</b> Segnalato livello <b>${dol}/5</b> nell'ultimo log.</div>`;
+      }
+      if (ro.resp_rate && ro.resp_rate_baseline && (ro.resp_rate - ro.resp_rate_baseline) >= 1.5) {
+        const rrD = +(ro.resp_rate - ro.resp_rate_baseline).toFixed(1);
+        ricAlertsHtml += `<div class="alert-banner alert-red">🫁 <b>Allerta Respirazione Notturna:</b> ${ro.resp_rate} atti/min (<b>+${rrD}</b> vs base ${ro.resp_rate_baseline}) — possibile stress virale/infezione latente.</div>`;
+      }
+      ricAlert.innerHTML = ricAlertsHtml;
+
+
+
+      // Direttiva Scientifica Riccardo (lnRMSSD 60gg + RHR SD individuale + Trend 7gg Plews 2013)
+      const rDol = dol !== null ? dol : 1;
+      const rHrv = hrv;
+      const rSlp = slp;
+      const rRhrValNum = rRhrDelta !== null ? rRhrDelta : 0;
+      const ricPhase = (ric.attivita && ric.attivita.blocco && ric.attivita.blocco.label) || 'Raduno';
+      const rTrend7Low = ro.hrv_trend7_low || (baseHrv * 0.94);
+      const rTrend7Depressed = (ro.hrv_7gg !== null && ro.hrv_7gg !== undefined && ro.hrv_7gg < rTrend7Low);
+
+      const rHrvRed = (rHrv !== null && rHrv < redHrv);
+      const rHrvAmber = (rHrv !== null && (rHrv < lowHrv || rHrv > (highHrv * 1.25)));
+      const rIsRed = (rDol >= 4) || rHrvRed || (rSlp !== null && rSlp < 5.0) || (rRhrValNum > rRhrRedThr);
+      const rOnlyMetabolicAmber = !rIsRed && !rHrvAmber && !rTrend7Depressed && (rDol < 3) && (rSlp === null || rSlp >= 6.0) && (rRhrValNum > rRhrAmberThr);
+      const rIsAmber = !rIsRed && (rHrvAmber || rTrend7Depressed || (rDol >= 3) || (rSlp !== null && rSlp < 6.0) || (rRhrValNum > rRhrAmberThr));
+
+      const rStreak = countConsecYellow(ric.history, (h) => {
+        if (!h) return false;
+        const hLow = (h.hrv !== null && h.hrv < lowHrv);
+        const rHigh = (h.rhr !== null && (h.rhr - rRhrBase) > rRhrAmberThr);
+        const sLow = (h.sleep_h !== null && h.sleep_h < 6.0);
+        return hLow || rHigh || sLow;
+      }, rIsAmber);
+
+      const rReasons = [];
+      if (rDol >= 3) rReasons.push(`Dolore plantare ${rDol}/5`);
+      if (rHrvRed) rReasons.push(`Crollo HRV < -1.5 SD (${hPct}%)`);
+      else if (rHrvAmber) rReasons.push(`HRV fuori SWC (${hPct > 0 ? '+' : ''}${hPct}%)`);
+      if (rTrend7Depressed) rReasons.push(`Media HRV 7gg sotto -0.5 SD (${ro.hrv_7gg} < ${rTrend7Low} ms)`);
+      if (rSlp !== null && rSlp < 6.0) rReasons.push(`Sonno ${rSlp}h`);
+      if (rRhrValNum > rRhrAmberThr) rReasons.push(`RHR +${rRhrValNum} bpm (> +${rRhrAmberThr})`);
+
+      const rStatus = rIsRed ? 'red' : (rOnlyMetabolicAmber ? 'metabolic_amber' : (rIsAmber ? 'amber' : 'green'));
+      const rDir = buildPhaseDirective('riccardo', ricPhase, rStatus, {
+        hrvPct: hPct, rhrDelta: rRhrValNum, reasons: rReasons, consecYellow: rStreak, painAlert: rDol >= 3
+      });
+      let rDayColor = rDir.color;
+      let rDayTitle = rDir.title;
+      let rDayDesc = rDir.desc;
+
+      if (!ricIsToday) {
+        rDayDesc = `<span style="color:#fcd34d;">⚠️ <b>In attesa del sync Whoop di oggi (${fmtTag(realTodayIso)}):</b> i dati e la direttiva sottostanti sono riferiti a ieri (${ricDateTag}).</span><br>` + rDayDesc;
+      }
+
+      const ricBannerEl = document.getElementById('ric-readiness-banner');
+      if (ricBannerEl) {
+        ricBannerEl.innerHTML = `
+          <div class="readiness-banner banner-${rDayColor}">
+            <div class="readiness-title">${rDayTitle}</div>
+            <div class="readiness-desc">${rDayDesc}</div>
+          </div>
+        `;
+      }
+
+
+
       // Riccardo Carico Ieri Overview & Matrice
       const ricActs = ric.attivita || {};
       setSummaryLoadBox('ric-act-val', 'ric-act-sub', ricActs);
@@ -1174,7 +1182,10 @@
         bdList.innerHTML = '<div style="color:var(--muted);font-size:13px;">Nessun dettaglio disponibile</div>';
       }
 
+      }  // fine sezione Riccardo
+
       // ================= FLAVIO =================
+      if (ATHLETE_MODE !== 'riccardo') {  // app Riccardo: sezione Flavio non renderizzata
       const fla = d.flavio;
       const fo = fla.oggi || {};
       let fh = fo.hrv || {};
@@ -1334,6 +1345,8 @@
           </div>
         `;
       }
+
+      }  // fine sezione Flavio
 
       // ================= CHARTS =================
       renderCharts(d);
