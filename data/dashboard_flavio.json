@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-14T13:36:01.929224+01:00",
-    "generated_display": "14/12/2026 13:36",
+    "generated_at": "2026-12-14T17:54:07.408836+01:00",
+    "generated_display": "14/12/2026 17:54",
     "today_iso": "2026-12-14",
     "flavio_synced": true,
     "athlete": "flavio"
@@ -808,8 +808,8 @@
         "rhr": 58,
         "sleep_h": 7.52,
         "sleep_score": 86,
-        "activity_h": 0,
-        "activity_desc": ""
+        "activity_h": 1.74,
+        "activity_desc": "Acqua 1.74h"
       }
     ]
   },
