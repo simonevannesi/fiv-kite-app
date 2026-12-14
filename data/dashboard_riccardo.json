@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-14T00:45:22.713233+01:00",
-    "generated_display": "14/12/2026 00:45",
+    "generated_at": "2026-12-14T13:31:51.576960+01:00",
+    "generated_display": "14/12/2026 13:31",
     "today_iso": "2026-12-14",
     "riccardo_synced": false,
     "athlete": "riccardo"
@@ -41,11 +41,11 @@
     "punti_ieri": {
       "tipo": "HOME",
       "max": 10,
-      "fatti": 4,
+      "fatti": 9,
       "dettagli": [
         [
           "Fitness (Garmin)",
-          "0 / 5 pt 🔴 (Nessuna sessione fitness registrata)"
+          "+5 / 5 pt 🟢 (Palestra 0.86h completato)"
         ],
         [
           "Fisio & Piedi",
@@ -62,16 +62,17 @@
       ],
       "dolore": 1
     },
-    "trend_punti_7gg_pct": 20,
+    "trend_punti_7gg_pct": 70,
     "dolore_oggi": "1.0",
     "nota_dolore": null,
     "quiver": {
-      "totale": 23,
+      "totale": 30,
       "categorie": {
-        "KITE": 13,
+        "KITE": 16,
+        "GLIDER": 7,
         "MAST": 5,
-        "GLIDER": 4,
-        "TAVOLA": 1
+        "TAVOLA": 1,
+        "NAN": 1
       }
     },
     "attivita": {
