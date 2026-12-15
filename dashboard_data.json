@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T14:43:36.674599+01:00",
-    "generated_display": "15/12/2026 14:43",
+    "generated_at": "2026-12-15T19:59:14.540282+01:00",
+    "generated_display": "15/12/2026 19:59",
     "today_iso": "2026-12-15",
     "riccardo_synced": true,
     "flavio_synced": true
@@ -177,8 +177,71 @@
         "kite_km_tot": 301.2,
         "kite_km_day": 15.9,
         "dry_h_tot": 18.5,
-        "dry_h_day": 0.97
-      }
+        "dry_h_day": 0.97,
+        "next_race_days": null,
+        "next_race_start": null,
+        "block_end": null,
+        "days_to_block_end": null,
+        "tomorrow_label": "Casa",
+        "calendar_source": "fallback_fisso",
+        "next_race_priority": null
+      },
+      "sessioni_gg": [
+        {
+          "date": "2026-12-08",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "n": 2,
+          "cats": [
+            "Palestra",
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "n": 2,
+          "cats": [
+            "Palestra",
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "n": 2,
+          "cats": [
+            "Palestra",
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "n": 3,
+          "cats": [
+            "Cardio",
+            "Palestra",
+            "Acqua"
+          ]
+        }
+      ]
     },
     "history": [
       {
@@ -901,7 +964,43 @@
         "points_pct": null,
         "tipo": null
       }
-    ]
+    ],
+    "profilo_carico": {
+      "giorni_storico": 192,
+      "z_trend": 1.81,
+      "cv7": 3.89,
+      "cv_base": 2.76,
+      "rhr_trend": -3.8,
+      "sessioni_7gg": 12,
+      "sessioni_7gg_p90": 9.0,
+      "effetto_sessioni": [
+        0.12,
+        -0.19,
+        -0.59,
+        -0.89
+      ],
+      "effetto_ieri": 0.0,
+      "persistenza": 0.12,
+      "campioni_per_livello": [
+        80,
+        77,
+        33,
+        2
+      ],
+      "errore_sd": 1.02,
+      "z_oggi": -0.06,
+      "sessioni_ieri": 3,
+      "previsione_domani": [
+        0.11,
+        -0.19,
+        -0.59,
+        -0.89
+      ],
+      "max_sessioni_sostenibili": 3,
+      "recupero_gg_dopo_doppio": 1.8,
+      "sessioni_sett_28gg": 9.2,
+      "sessioni_sett_180gg": 5.3
+    }
   },
   "flavio": {
     "disponibile": true,
@@ -1044,8 +1143,69 @@
         "kite_km_tot": 355.8,
         "kite_km_day": 18.7,
         "dry_h_tot": 14.4,
-        "dry_h_day": 0.76
-      }
+        "dry_h_day": 0.76,
+        "next_race_days": null,
+        "next_race_start": null,
+        "block_end": null,
+        "days_to_block_end": null,
+        "tomorrow_label": "Casa",
+        "calendar_source": "fallback_fisso",
+        "next_race_priority": null
+      },
+      "sessioni_gg": [
+        {
+          "date": "2026-12-08",
+          "n": 2,
+          "cats": [
+            "Palestra",
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-09",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-10",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-13",
+          "n": 2,
+          "cats": [
+            "Palestra",
+            "Acqua"
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "n": 2,
+          "cats": [
+            "Palestra",
+            "Acqua"
+          ]
+        }
+      ]
     },
     "history": [
       {
@@ -1705,9 +1865,45 @@
         "rhr": 58,
         "sleep_h": 8.03,
         "sleep_score": 88,
-        "activity_h": 0,
-        "activity_desc": ""
+        "activity_h": 1.71,
+        "activity_desc": "Acqua 1.71h"
       }
-    ]
+    ],
+    "profilo_carico": {
+      "giorni_storico": 49,
+      "z_trend": 0.83,
+      "cv7": 2.22,
+      "cv_base": 2.83,
+      "rhr_trend": 0.3,
+      "sessioni_7gg": 10,
+      "sessioni_7gg_p90": 10.0,
+      "effetto_sessioni": [
+        0.02,
+        -0.2,
+        -0.47,
+        -0.77
+      ],
+      "effetto_ieri": 0.0,
+      "persistenza": 0.33,
+      "campioni_per_livello": [
+        12,
+        22,
+        14,
+        1
+      ],
+      "errore_sd": 1.05,
+      "z_oggi": -0.23,
+      "sessioni_ieri": 2,
+      "previsione_domani": [
+        -0.06,
+        -0.28,
+        -0.55,
+        -0.85
+      ],
+      "max_sessioni_sostenibili": 3,
+      "recupero_gg_dopo_doppio": 1.4,
+      "sessioni_sett_28gg": 8.5,
+      "sessioni_sett_180gg": 7.0
+    }
   }
 }
