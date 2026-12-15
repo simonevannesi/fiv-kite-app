@@ -940,6 +940,7 @@
         const nrd = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? cal.next_race_days : null;
         const why = [];
         let cap = 4;
+        let noDouble = false;   // motivi per cui anche il "doppio non intenso" va tolto
         const limit = (lvl, reason) => { if (lvl < cap) { cap = lvl; if (reason) why.push(reason); } };
 
         if (isRegata) {
@@ -958,7 +959,7 @@
           else if (fa.verdict === 'slow') limit(1, fa.text);
           else limit((ctx.consecYellow || 1) >= 3 ? 1 : 2, 'segnali di fatica (storico insufficiente per valutare la tendenza)');
         }
-        if (ctx.painAlert) limit(2, 'dolore plantare');
+        if (ctx.painAlert) { limit(2, 'dolore plantare'); noDouble = true; }
 
         // 2. Carico dei giorni precedenti
         const sd = Array.isArray(ctx.sessions) ? ctx.sessions : [];
@@ -966,26 +967,26 @@
         const y2 = sd.length > 1 ? (sd[sd.length - 2].n || 0) : 0;
         if (y !== null) {
           if (y >= 3) limit(2, 'ieri triplo');
-          else if (y >= 2 && y2 >= 2) limit(2, 'due doppi di fila');
+          else if (y >= 2 && y2 >= 2) { limit(2, 'due doppi di fila'); noDouble = true; }
           else if (y >= 2) limit(3, 'ieri doppio');
           const win = isRaduno ? 6 : 3;
           if (sd.slice(-win).some(d => (d.n || 0) >= pushSess)) limit(3, `già un push negli ultimi ${win} gg`);
         }
         const acwr = ctx.acwr;
         if (acwr !== null && acwr !== undefined) {
-          if (acwr > 1.5) limit(2, `ACWR ${acwr.toFixed(2)}`);
+          if (acwr > 1.5) { limit(2, `ACWR ${acwr.toFixed(2)}`); noDouble = true; }
           else if (acwr > 1.3) limit(3, `ACWR ${acwr.toFixed(2)}`);
         }
 
         // 3. Quello che il modello ha imparato da QUESTO atleta
         if (prof) {
           if (prof.sessioni_7gg_p90 && prof.sessioni_7gg > prof.sessioni_7gg_p90) {
-            limit(2, `${prof.sessioni_7gg} sessioni in 7 gg, sopra il suo abituale (${prof.sessioni_7gg_p90})`);
+            limit(3, `${prof.sessioni_7gg} sessioni in 7 gg, sopra il suo abituale (${prof.sessioni_7gg_p90})`);   // niente push, il doppio non intenso resta
           }
           const m = prof.max_sessioni_sostenibili;
           if (m !== null && m !== undefined) {
             if (m === 0) limit(1, 'dal suo storico, oggi anche una sessione lo porterebbe troppo in basso domani');
-            else if (m === 1) limit(2, 'dal suo storico, oggi regge una sola sessione');
+            else if (m === 1) { limit(2, 'dal suo storico, oggi regge una sola sessione'); noDouble = true; }
             else if (m < pushSess) limit(3, 'dal suo storico, oggi non regge un push');
           }
         }
@@ -1031,7 +1032,7 @@
           if (prof.z_oggi < -0.5) limit(2, 'in taper e sotto la sua norma: una sessione al massimo');
           if (best < 0) limit(1, 'per arrivare fresco alla regata oggi deve recuperare');
           else if (best === 0) limit(1, 'il suo storico dice che oggi serve scaricare per arrivare fresco');
-          else if (best === 1) limit(2, 'il suo storico dice una sola sessione per arrivare fresco');
+          else if (best === 1) { limit(2, 'il suo storico dice una sola sessione per arrivare fresco'); noDouble = true; }
           const nChosen = cap <= 1 ? 0 : (cap === 2 ? 1 : 2);
           raceProj = Math.round(project(nChosen).race * 100) / 100;
         }
@@ -1047,11 +1048,86 @@
         else if (cap === 4) { day = 'PUSH'; color = 'gold'; what = isRaduno ? 'giornata da spingere: si può fare il triplo.' : 'giornata da spingere: si può fare il doppio.'; }
         else {
           day = 'GOOD DAY'; color = 'green';
-          what = (cap === 3 && isRaduno) ? `come da programma, anche doppio${vol}.` : `come da programma, una sessione${vol}.`;
+          // Verde pieno: scelta tra una sessione piena o un doppio non intenso. Ultimi giorni pre-regata: una sola, breve e intensa.
+          const greenPhys = statusType === 'green' && !ctx.trend7Depressed && !noDouble;
+          if (lastDays) what = `una sessione${vol}.`;
+          else if (greenPhys) what = `una sessione piena oppure un doppio non intenso${vol}.`;
+          else what = `una sessione${vol}.`;
         }
         if (!why.length) why.push('fresco e carico sostenibile');
         if (y === null) why.push('storico sessioni non disponibile');
-        return { level: cap, day, color, what, why, taperMode, raceProj, raceTarget };
+        const choice = day === 'GOOD DAY' && !lastDays && statusType === 'green' && !ctx.trend7Depressed && !noDouble;
+        return { level: cap, day, color, what, why, taperMode, raceProj, raceTarget, choice, isRaduno, lastDays };
+      }
+
+      // ===== Linguaggio per i ragazzi (app atleta): diretto, in seconda persona, niente numeri tecnici =====
+      function athleteWhy(reasons) {
+        const map = [
+          [/ieri triplo/, 'ieri hai fatto un triplo'],
+          [/due doppi di fila/, 'hai fatto due doppi di fila'],
+          [/ieri doppio/, 'ieri hai fatto un doppio'],
+          [/push negli ultimi/, 'hai già spinto forte in questi giorni'],
+          [/sessioni in 7 gg/, 'questa settimana hai fatto più sessioni del solito'],
+          [/ACWR/, 'il carico delle ultime settimane è alto'],
+          [/allarme fisiologico/, 'i tuoi valori del mattino sono bassi'],
+          [/dolore plantare/, 'hai segnalato dolore ai piedi'],
+          [/sonno/, 'hai dormito poco'],
+          [/accumulo/, 'stai accumulando stanchezza'],
+          [/fatica funzionale|insistere/, 'il tuo corpo sta rispondendo bene al lavoro'],
+          [/frequenza a riposo alta|segnali di fatica/, 'i valori del mattino mostrano un po\' di stanchezza'],
+          [/Regata B/, 'la regata è vicina: niente fatiche inutili'],
+          [/Regata A|taper|arrivare fresco|sotto la sua norma/, 'stiamo preparando la regata: devi arrivarci fresco'],
+          [/dal suo storico/, 'i tuoi dati dicono che oggi è meglio non esagerare'],
+          [/sopra la sua norma|fresco e carico/, 'sei fresco e recuperato'],
+        ];
+        const out = [];
+        reasons.forEach(r => { for (const [re, txt] of map) { if (re.test(r)) { if (!out.includes(txt)) out.push(txt); break; } } });
+        return out;
+      }
+
+      function athleteDirective(rx, cal, phaseUp) {
+        const EMO = { red: '🔴', amber: '🟡', green: '🟢', gold: '🥇' };
+        const nrd = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? cal.next_race_days : null;
+        const raceName = /mondial|world/i.test(cal.next_race_title || '') ? 'al Mondiale' : (/europe/i.test(cal.next_race_title || '') ? 'all\'Europeo' : 'alla regata');
+        let head, sub;
+        if (rx.level < 0) {
+          return { color: 'green', title: '🏁 GIORNO DI GARA',
+            desc: '<div style="font-size:15px;"><b>Solo regata.</b> Riscaldamento, recupero tra le prove, mangia e bevi, a letto presto. 💪</div>' };
+        }
+        const lessVol = (rx.taperMode === 'A_mid' || rx.taperMode === 'A_early') ? ' Meno volume, stessa intensità.' : '';
+        if (rx.day === 'REST') { head = 'Oggi riposo.'; sub = 'Il corpo deve ricaricarsi: dormi, mangia bene, bevi. Domani riparti più forte.'; }
+        else if (rx.day === 'LIGHT DAY') {
+          head = 'Giornata leggera.';
+          sub = rx.taperMode ? 'Solo una breve attivazione o mobilità: niente riposo totale.' : 'Mobilità o una sessione tranquilla: stai assorbendo il lavoro dei giorni scorsi.';
+        }
+        else if (rx.day === 'PUSH') { head = 'Giornata da spingere! 🔥'; sub = rx.isRaduno ? 'Sei fresco: oggi puoi fare il triplo.' : 'Sei fresco: oggi puoi fare il doppio.'; }
+        else {
+          head = 'Good day.';
+          if (rx.lastDays) sub = 'Una sessione breve ma intensa: tieni accesi i motori per la regata.';
+          else if (rx.choice) sub = 'Una sessione al 100% oppure due sessioni senza tirare. Decidi con il coach.' + lessVol;
+          else sub = 'Una sessione, fatta bene.' + lessVol;
+        }
+        const whyAll = athleteWhy(rx.why);
+        const POS = ['il tuo corpo sta rispondendo bene al lavoro', 'sei fresco e recuperato'];
+        const pos = whyAll.filter(w => POS.includes(w)), lim = whyAll.filter(w => !POS.includes(w));
+        let whyTxt = '';
+        if (pos.length && lim.length) whyTxt = `${pos.join(', ')}, ma ${lim.join(', ')}.`;
+        else if (pos.length) whyTxt = rx.day === 'PUSH' ? '' : `${pos.join(', ')}.`;
+        else if (lim.length) whyTxt = rx.day === 'GOOD DAY' && rx.choice ? `niente push oggi: ${lim.join(', ')}.` : `${lim.join(', ')}.`;
+        whyTxt = whyTxt.charAt(0).toUpperCase() + whyTxt.slice(1);
+        let race = '';
+        if (nrd !== null && nrd >= 1) {
+          race = `<div style="margin-top:8px; font-size:13px;">🏁 <b>${nrd} ${nrd === 1 ? 'giorno' : 'giorni'} ${raceName}</b>`;
+          if (rx.raceProj !== null && rx.raceProj !== undefined) race += rx.raceProj >= rx.raceTarget ? ' · stai arrivando fresco ✅' : ' · serve recuperare un po\' ⚠️';
+          race += '</div>';
+        }
+        return {
+          color: rx.color,
+          title: `${EMO[rx.color]} ${rx.day}`,
+          desc: `<div style="font-size:16px; margin-bottom:4px;"><b>${head}</b> ${sub}</div>`
+            + (whyTxt ? `<div style="font-size:13px; opacity:0.85;">${whyTxt}</div>` : '')
+            + race
+        };
       }
 
       function buildPhaseDirective(athlete, phaseRaw, statusType, ctx) {
@@ -1072,6 +1148,10 @@
         const calLine = cal.calendar_source === 'google_ics'
           ? `<div style="margin-top:6px; opacity:0.7; font-size:11px;">📅 Calendario: ${cal.event_title ? `"${cal.event_title}" → ${String(phaseRaw || '').toUpperCase()}` : 'nessun evento oggi → CASA'}${cal.next_race_title ? ` · prossima regata: "${cal.next_race_title}" (${prio}) il ${String(cal.next_race_start || '').split('-').reverse().slice(0, 2).join('/')}` : ''}</div>`
           : '';
+        if (typeof ATHLETE_MODE !== 'undefined' && ATHLETE_MODE !== 'coach') {
+          const ad = athleteDirective(rx, cal, phTag);
+          return { color: ad.color, title: ad.title, desc: ad.desc, rx };
+        }
         if (rx.level < 0) {   // giorno di regata: resta il messaggio fisiologico di regata
           return { color: base.color, title: base.title, desc: base.desc + calLine, rx };
         }
