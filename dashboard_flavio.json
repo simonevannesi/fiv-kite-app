@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T20:10:16.331434+01:00",
-    "generated_display": "15/12/2026 20:10",
+    "generated_at": "2026-12-15T20:19:23.324855+01:00",
+    "generated_display": "15/12/2026 20:19",
     "today_iso": "2026-12-15",
     "flavio_synced": true,
     "athlete": "flavio"
@@ -154,7 +154,9 @@
         "days_to_block_end": 6,
         "tomorrow_label": "Raduno",
         "calendar_source": "google_ics",
-        "next_race_priority": "A"
+        "next_race_priority": "A",
+        "event_title": "Trasferta Fortaleza no bike maybe run yes gym",
+        "next_race_title": "Regata A mondiale Fortaleza no bike maybe run yes gym"
       },
       "sessioni_gg": [
         {
