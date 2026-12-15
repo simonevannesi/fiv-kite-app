@@ -1068,8 +1068,12 @@
         const base = buildPhaseStateDirective(athlete, phase, statusType, ctx);
         const rx = buildPrescription(phase, statusType, ctx);
         const phTag = String(phase).toUpperCase();
+        // Cosa ha letto dal calendario (per verificarlo a colpo d'occhio)
+        const calLine = cal.calendar_source === 'google_ics'
+          ? `<div style="margin-top:6px; opacity:0.7; font-size:11px;">📅 Calendario: ${cal.event_title ? `"${cal.event_title}" → ${String(phaseRaw || '').toUpperCase()}` : 'nessun evento oggi → CASA'}${cal.next_race_title ? ` · prossima regata: "${cal.next_race_title}" (${prio}) il ${String(cal.next_race_start || '').split('-').reverse().slice(0, 2).join('/')}` : ''}</div>`
+          : '';
         if (rx.level < 0) {   // giorno di regata: resta il messaggio fisiologico di regata
-          return { color: base.color, title: base.title, desc: base.desc, rx };
+          return { color: base.color, title: base.title, desc: base.desc + calLine, rx };
         }
         const EMO = { red: '🔴', amber: '🟡', green: '🟢', gold: '🥇' };
         const raceStr = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? ` · Regata ${prio} tra ${cal.next_race_days} gg` : '';
@@ -1085,13 +1089,16 @@
         const learnHtml = (pf && Array.isArray(pf.effetto_sessioni))
           ? `<div style="margin-top:4px; opacity:0.65; font-size:11px;">Dal suo storico (${pf.giorni_storico} gg): HRV del giorno dopo rest ${fmtSd(pf.effetto_sessioni[0])} · singolo ${fmtSd(pf.effetto_sessioni[1])} · doppio ${fmtSd(pf.effetto_sessioni[2])} SD${pf.recupero_gg_dopo_doppio ? ` · recupera un doppio in ~${pf.recupero_gg_dopo_doppio} gg` : ''}.</div>`
           : '';
-        const desc = `<div style="font-size:15px; margin-bottom:6px;"><b>${rx.what.charAt(0).toUpperCase() + rx.what.slice(1)}</b></div>`
+        const calWarn = cal.calendar_source === 'fallback_fisso'
+          ? `<div style="margin-bottom:6px; font-size:12px; color:#fcd34d;">⚠️ <b>Google Calendar non letto:</b> la fase (${phTag}) è stimata e potrebbe essere sbagliata. Se oggi è raduno o regata, il consiglio va letto con cautela.</div>`
+          : '';
+        const desc = calWarn + `<div style="font-size:15px; margin-bottom:6px;"><b>${rx.what.charAt(0).toUpperCase() + rx.what.slice(1)}</b></div>`
           + physio
           + `<div style="margin-top:6px; opacity:0.8; font-size:12px;">Perché: ${rx.why.join(' · ')}</div>`
           + (rx.raceProj !== null && rx.raceProj !== undefined
               ? `<div style="margin-top:4px; font-size:12px;">🎯 Proiezione mattina della regata: HRV ${fmtSd(rx.raceProj)} SD (obiettivo ≥ ${rx.raceTarget}) ${rx.raceProj >= rx.raceTarget ? '✅ in linea' : '⚠️ in ritardo'}</div>`
               : '')
-          + learnHtml;
+          + learnHtml + calLine;
         return { color: rx.color, title, desc, rx };
       }
 
