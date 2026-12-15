@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-15T20:07:07.823720+01:00",
-    "generated_display": "15/12/2026 20:07",
+    "generated_at": "2026-12-15T20:10:16.331434+01:00",
+    "generated_display": "15/12/2026 20:10",
     "today_iso": "2026-12-15",
     "riccardo_synced": true,
     "flavio_synced": true
@@ -171,7 +171,7 @@
         "load_28gg_wk": 518.4
       },
       "blocco": {
-        "label": "Regata A",
+        "label": "Raduno",
         "start": "2026-12-07",
         "days": 8,
         "kite_km_tot": 301.2,
@@ -182,7 +182,7 @@
         "next_race_start": "2027-01-10",
         "block_end": "2026-12-21",
         "days_to_block_end": 6,
-        "tomorrow_label": "Regata A",
+        "tomorrow_label": "Raduno",
         "calendar_source": "google_ics",
         "next_race_priority": "A"
       },
@@ -1137,7 +1137,7 @@
         "load_28gg_wk": 346.9
       },
       "blocco": {
-        "label": "Regata A",
+        "label": "Raduno",
         "start": "2026-12-07",
         "days": 8,
         "kite_km_tot": 355.8,
@@ -1148,7 +1148,7 @@
         "next_race_start": "2027-01-10",
         "block_end": "2026-12-21",
         "days_to_block_end": 6,
-        "tomorrow_label": "Regata A",
+        "tomorrow_label": "Raduno",
         "calendar_source": "google_ics",
         "next_race_priority": "A"
       },
