@@ -311,6 +311,11 @@
     .banner-green .readiness-title { color: #34d399; }
     .banner-amber .readiness-title { color: #fbbf24; }
     .banner-red .readiness-title { color: #f87171; }
+    .readiness-banner.banner-gold {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+    }
+    .banner-gold .readiness-title { color: #facc15; }
     .readiness-desc {
       font-size: 11.5px;
       color: #cbd5e1;
@@ -789,7 +794,7 @@
 
       // ================= HELPER CONDIVISI (Riccardo + Flavio) =================
       // Helper condiviso: Stato Fisiologico & Gestione Carico per fase calendario (solo fisiologia, zero indicazioni tecniche)
-      function buildPhaseDirective(athlete, phaseRaw, statusType, ctx) {
+      function buildPhaseStateDirective(athlete, phaseRaw, statusType, ctx) {
         const p = String(phaseRaw || 'Raduno').toUpperCase();
         const isTapering = p.includes('TAPER');
         const isRegata = p.includes('REGATA') || p.includes('GARA');
@@ -833,17 +838,10 @@
               desc: `<b>Segnale clinico (${ctx.reasons.join(', ')}):</b> Monitorare il dolore plantare e modulare i carichi isometrici prolungati.`
             };
           }
-          if (streak >= 3) {
-            return {
-              color: 'amber',
-              title: `🟡 ${phaseTag}: ${streak} GG GIALLI — SCARICO DI ASSORBIMENTO`,
-              desc: `<b>Accumulo prolungato (${ctx.reasons.join(', ')}):</b> Dopo ${streak} giorni consecutivi di fatica, inserire oggi scarico per evitare Non-Functional Overreaching e innescare la supercompensazione.`
-            };
-          }
           return {
             color: 'amber',
-            title: `🟡 ${phaseTag}: STIMOLO CONFERMATO (OVERREACHING CONTROLLATO)`,
-            desc: `<b>Risposta di carico attesa (${ctx.reasons.join(', ')} | Giorno ${streak}/2):</b> Fisiologicamente normale in fase di carico. Via libera al mantenimento dello stimolo; curare idratazione e sonno stasera.`
+            title: `🟡 ${phaseTag}: SEGNALI DI FATICA`,
+            desc: `<b>Segnali di fatica${streak > 1 ? ` da ${streak} giorni` : ''}</b> (${ctx.reasons.join(', ')}).`
           };
         }
 
@@ -874,6 +872,227 @@
           title: `🟢 ${phaseTag}: PIENO CARICO / STIMOLO MASSIMO`,
           desc: `<b>SNC (${hrvStr}) e recupero (${rhrStr}) ottimali:</b> Massima disponibilità fisiologica per sostenere stimoli ad alto carico.`
         };
+      }
+
+      // ================= PRESCRIZIONE GIORNALIERA: LEGGERO / SINGOLO / DOPPIO / TRIPLO =================
+      // Basi: HRV-guided training (Kiviniemi 2007, Javaloyes 2019, Nuuttila 2022), trend 7gg lnRMSSD (Plews 2012-13),
+      // ACWR solo come contesto (Gabbett 2016; Impellizzeri 2020), tapering 8-14gg con volume -40/60% e intensità
+      // mantenuta (Bosquet 2007). Soglie di carico tarate sullo storico Riccardo (HRV giorno dopo: riposo +0.45 SD,
+      // singolo -0.16, doppio -0.24, triplo -0.55; due doppi di fila -> RHR +2.3 bpm). Da ricalibrare ogni mese.
+      // Le soglie si adattano a ciascun atleta: scripts/load_model.py stima dal suo storico quanto pesa ogni sessione sull'HRV del giorno dopo.
+      function sessionsFromHistory(histArr) {
+        // Fallback Flavio: ricostruisce le sessioni/giorno dallo storico Garmin (activity_desc), oggi escluso
+        if (!Array.isArray(histArr) || histArr.length < 2) return null;
+        return histArr.slice(-8, -1).map(h => {
+          const parts = String(h.activity_desc || '').split(',').map(x => x.trim()).filter(Boolean)
+            .filter(x => { const m = x.match(/([\d.]+)h/); return !m || parseFloat(m[1]) >= 0.33; });
+          return { date: h.date, n: parts.length, cats: parts.map(x => x.split(' ')[0]) };
+        });
+      }
+
+      // Fatica funzionale vs accumulo (Plews 2012-13; Le Meur 2013; Buchheit 2014), sul singolo atleta:
+      //  - direzione dell'HRV negli ultimi giorni (risale = si sta adattando, scende = accumula)
+      //  - variabilità giornaliera (CV 7gg lnRMSSD) rispetto alla sua abituale: se sale con HRV in calo è il segnale tipico di accumulo
+      //  - direzione della frequenza a riposo
+      //  - il suo modello: continuando ad allenarsi torna nella norma (>= -0.5 SD) entro 2 giorni?
+      function assessFatigue(prof) {
+        if (!prof || prof.z_oggi === null || prof.z_oggi === undefined || !Array.isArray(prof.effetto_sessioni) || prof.z_trend === null || prof.z_trend === undefined) {
+          return { verdict: null };
+        }
+        const b = prof.persistenza || 0, beta = prof.effetto_sessioni, g = prof.effetto_ieri || 0;
+        const sim = (plan) => { let z = prof.z_oggi, sp = prof.sessioni_ieri || 0; const out = [];
+          plan.forEach(n => { z = b * z + beta[Math.min(n, 3)] + g * sp; sp = n; out.push(z); }); return out; };
+        const keep1 = sim([1, 1]);          // insiste con una sessione al giorno
+        const keep2 = sim([2, 1]);          // oggi doppio, domani una
+        const recovers1 = keep1[1] >= -0.5 && keep1[0] >= -1.0;
+        const recovers2 = keep2[1] >= -0.5 && keep2[0] >= -1.0;
+        const rising = prof.z_trend >= 0.3, falling = prof.z_trend <= -0.3;
+        const cvUp = (prof.cv7 && prof.cv_base) ? (prof.cv7 > prof.cv_base * 1.3 && prof.z_oggi < 0) : false;
+        const rhrUp = (prof.rhr_trend !== null && prof.rhr_trend !== undefined) ? prof.rhr_trend >= 2 : false;
+        const sig = [];
+        sig.push(rising ? `HRV in risalita (+${prof.z_trend.toFixed(1)} SD in 3 gg)` : (falling ? `HRV in calo (${prof.z_trend.toFixed(1)} SD in 3 gg)` : 'HRV stabile'));
+        if (cvUp) sig.push('variabilità HRV sopra la sua abituale');
+        if (rhrUp) sig.push(`FC a riposo in salita (+${prof.rhr_trend} bpm)`);
+        const sharpFall = prof.z_trend <= -0.8;
+        const slow = sharpFall || (falling && (cvUp || rhrUp)) || (cvUp && rhrUp) || !recovers1;
+        if (slow) {
+          if (!recovers1) sig.push('il suo storico dice che allenandosi non rientra entro 2 gg');
+          return { verdict: 'slow', text: `${sig.join(', ')}: accumulo → conviene rallentare` };
+        }
+        if (falling) {
+          return { verdict: 'insist', cap: 2, text: `${sig.join(', ')}, nessun altro segnale di accumulo → si può insistere con una sessione` };
+        }
+        const cap = (rising && recovers2 && !cvUp && !rhrUp) ? 3 : 2;
+        return { verdict: 'insist', cap, text: `${sig.join(', ')}: fatica funzionale → si può insistere` };
+      }
+
+      function buildPrescription(phaseRaw, statusType, ctx) {
+        // Scala interna 0..4 (0 rest, 1 leggero, 2 una sessione, 3 combinabile, 4 push) -> 4 colori del giorno:
+        // ROSSO = REST · GIALLO = LIGHT DAY · VERDE = GOOD DAY (come da programma) · ORO = PUSH
+        // (PUSH = triplo in raduno, doppio a casa). Il contenuto delle sessioni resta ai preparatori.
+        const p = String(phaseRaw || 'Raduno').toUpperCase();
+        const isRegata = p.includes('REGATA') || p.includes('GARA');
+        const isTaper = p.includes('TAPER');
+        const isRaduno = p.includes('RADUNO') || !!ctx.inRaduno;   // anche se il taper ha cambiato l'etichetta
+        const pushSess = isRaduno ? 3 : 2;
+        const cal = ctx.cal || {};
+        const prof = ctx.profile || null;
+        const nrd = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? cal.next_race_days : null;
+        const why = [];
+        let cap = 4;
+        const limit = (lvl, reason) => { if (lvl < cap) { cap = lvl; if (reason) why.push(reason); } };
+
+        if (isRegata) {
+          return { level: -1, day: 'REGATA', color: null, what: 'nessun carico extra oltre alla regata.', why: [], taperMode: null };
+        }
+
+        // 1. Stato fisiologico di oggi. Rosso = REST. Se ci sono segnali di fatica NON c'è un numero fisso di giorni:
+        //    decide la fisiologia del ragazzo se è fatica funzionale (si insiste) o accumulo (si rallenta).
+        const tired = statusType === 'amber' || statusType === 'metabolic_amber' || ctx.trend7Depressed;
+        let fatigueVerdict = null;
+        if (statusType === 'red') limit(0, 'allarme fisiologico');
+        else if (tired) {
+          const fa = assessFatigue(prof);
+          fatigueVerdict = fa.verdict;
+          if (fa.verdict === 'insist') limit(fa.cap, fa.text);
+          else if (fa.verdict === 'slow') limit(1, fa.text);
+          else limit((ctx.consecYellow || 1) >= 3 ? 1 : 2, 'segnali di fatica (storico insufficiente per valutare la tendenza)');
+        }
+        if (ctx.painAlert) limit(2, 'dolore plantare');
+
+        // 2. Carico dei giorni precedenti
+        const sd = Array.isArray(ctx.sessions) ? ctx.sessions : [];
+        const y = sd.length ? (sd[sd.length - 1].n || 0) : null;
+        const y2 = sd.length > 1 ? (sd[sd.length - 2].n || 0) : 0;
+        if (y !== null) {
+          if (y >= 3) limit(2, 'ieri triplo');
+          else if (y >= 2 && y2 >= 2) limit(2, 'due doppi di fila');
+          else if (y >= 2) limit(3, 'ieri doppio');
+          const win = isRaduno ? 6 : 3;
+          if (sd.slice(-win).some(d => (d.n || 0) >= pushSess)) limit(3, `già un push negli ultimi ${win} gg`);
+        }
+        const acwr = ctx.acwr;
+        if (acwr !== null && acwr !== undefined) {
+          if (acwr > 1.5) limit(2, `ACWR ${acwr.toFixed(2)}`);
+          else if (acwr > 1.3) limit(3, `ACWR ${acwr.toFixed(2)}`);
+        }
+
+        // 3. Quello che il modello ha imparato da QUESTO atleta
+        if (prof) {
+          if (prof.sessioni_7gg_p90 && prof.sessioni_7gg > prof.sessioni_7gg_p90) {
+            limit(2, `${prof.sessioni_7gg} sessioni in 7 gg, sopra il suo abituale (${prof.sessioni_7gg_p90})`);
+          }
+          const m = prof.max_sessioni_sostenibili;
+          if (m !== null && m !== undefined) {
+            if (m === 0) limit(1, 'dal suo storico, oggi anche una sessione lo porterebbe troppo in basso domani');
+            else if (m === 1) limit(2, 'dal suo storico, oggi regge una sola sessione');
+            else if (m < pushSess) limit(3, 'dal suo storico, oggi non regge un push');
+          }
+        }
+
+        // 4. Calendario: Regata A = taper completo (Bosquet 2007), Regata B = solo non arrivare cotti
+        const prio = cal.next_race_priority === 'B' ? 'B' : 'A';
+        let taperMode = null;
+        if (nrd !== null && nrd >= 1) {
+          if (prio === 'A') {
+            if (nrd <= 3) { taperMode = 'A_late'; limit(2, `Regata A tra ${nrd} gg`); }
+            else if (nrd <= 7) { taperMode = 'A_mid'; limit(3, `Regata A tra ${nrd} gg`); }
+            else if (nrd <= 14) { taperMode = 'A_early'; limit(3, `Regata A tra ${nrd} gg`); }
+          } else {
+            if (nrd === 1) { taperMode = 'B_eve'; limit(2, 'Regata B domani'); }
+            else if (nrd <= 3) { taperMode = 'B_pre'; limit(3, `Regata B tra ${nrd} gg`); }
+          }
+        }
+        if (!taperMode && isTaper) { taperMode = 'A_mid'; limit(3, 'fase di tapering'); }
+
+        // 4b. Taper calibrato ogni giorno: col modello personale proietta l'HRV del mattino della regata
+        //     in base a quante sessioni fa oggi (poi 1 sessione/giorno fino alla regata) e sceglie il massimo
+        //     che lo fa arrivare fresco. Obiettivo: Regata A >= -0.25 SD, Regata B >= -0.5 SD (solo non cotto).
+        let raceProj = null, raceTarget = null;
+        const canProject = prof && prof.z_oggi !== null && prof.z_oggi !== undefined && Array.isArray(prof.effetto_sessioni);
+        if (taperMode && nrd !== null && nrd >= 1 && canProject) {
+          raceTarget = prio === 'A' ? -0.25 : -0.5;
+          const b = prof.persistenza || 0, beta = prof.effetto_sessioni, g = prof.effetto_ieri || 0;
+          const project = (nToday) => {
+            let z = prof.z_oggi, sPrev = prof.sessioni_ieri || 0, first = null;
+            for (let d = 0; d < nrd; d++) {
+              const n = d === 0 ? nToday : 1;
+              z = b * z + beta[Math.min(n, 3)] + g * sPrev;
+              if (d === 0) first = z;
+              sPrev = n;
+            }
+            return { race: z, tomorrow: first };
+          };
+          let best = -1;
+          for (let n = 0; n <= 2; n++) {
+            const pr = project(n);
+            if (pr.race >= raceTarget && pr.tomorrow >= -1.0) best = n;
+          }
+          if (prof.z_oggi < -0.5) limit(2, 'in taper e sotto la sua norma: una sessione al massimo');
+          if (best < 0) limit(1, 'per arrivare fresco alla regata oggi deve recuperare');
+          else if (best === 0) limit(1, 'il suo storico dice che oggi serve scaricare per arrivare fresco');
+          else if (best === 1) limit(2, 'il suo storico dice una sola sessione per arrivare fresco');
+          const nChosen = cap <= 1 ? 0 : (cap === 2 ? 1 : 2);
+          raceProj = Math.round(project(nChosen).race * 100) / 100;
+        }
+
+        // 5. Push solo con sonno pieno
+        if (cap === 4 && ctx.sleepH !== null && ctx.sleepH !== undefined && ctx.sleepH < 7) limit(3, `sonno ${ctx.sleepH}h`);
+
+        const lastDays = taperMode === 'A_late' || taperMode === 'B_eve';
+        const vol = taperMode === 'A_mid' ? ', volume −40/60% e intensità mantenuta' : (taperMode === 'A_early' ? ', volume −20/30% e intensità mantenuta' : (lastDays ? ', breve e intensa per tenere pronto il sistema nervoso' : ''));
+        let day, color, what;
+        if (cap === 0) { day = 'REST'; color = 'red'; what = 'riposo completo.'; }
+        else if (cap === 1) { day = 'LIGHT DAY'; color = 'amber'; what = taperMode ? 'solo una breve attivazione (pochi minuti di intensità) oppure mobilità: niente riposo totale.' : 'una sessione leggera oppure solo mobilità.'; }
+        else if (cap === 4) { day = 'PUSH'; color = 'gold'; what = isRaduno ? 'giornata da spingere: si può fare il triplo.' : 'giornata da spingere: si può fare il doppio.'; }
+        else {
+          day = 'GOOD DAY'; color = 'green';
+          what = (cap === 3 && isRaduno) ? `come da programma, anche doppio${vol}.` : `come da programma, una sessione${vol}.`;
+        }
+        if (!why.length) why.push('fresco e carico sostenibile');
+        if (y === null) why.push('storico sessioni non disponibile');
+        return { level: cap, day, color, what, why, taperMode, raceProj, raceTarget };
+      }
+
+      function buildPhaseDirective(athlete, phaseRaw, statusType, ctx) {
+        const cal = ctx.cal || {};
+        let phase = String(phaseRaw || 'Raduno');
+        const up = phase.toUpperCase();
+        const prio = cal.next_race_priority === 'B' ? 'B' : 'A';
+        // Tapering automatico solo per Regata A entro 14 gg (la Regata B non fa scattare il taper)
+        if (!(up.includes('REGATA') || up.includes('GARA')) && prio === 'A' && cal.next_race_days !== null && cal.next_race_days !== undefined
+            && cal.next_race_days >= 1 && cal.next_race_days <= 14) {
+          phase = 'Tapering';
+        }
+        ctx.inRaduno = up.includes('RADUNO');
+        const base = buildPhaseStateDirective(athlete, phase, statusType, ctx);
+        const rx = buildPrescription(phase, statusType, ctx);
+        const phTag = String(phase).toUpperCase();
+        if (rx.level < 0) {   // giorno di regata: resta il messaggio fisiologico di regata
+          return { color: base.color, title: base.title, desc: base.desc, rx };
+        }
+        const EMO = { red: '🔴', amber: '🟡', green: '🟢', gold: '🥇' };
+        const raceStr = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? ` · Regata ${prio} tra ${cal.next_race_days} gg` : '';
+        const title = `${EMO[rx.color]} ${rx.day} · ${phTag}${raceStr}`;
+        const hrvS = ctx.hrvPct !== null && ctx.hrvPct !== undefined ? `${ctx.hrvPct > 0 ? '+' : ''}${ctx.hrvPct}%` : '--';
+        const rhrS = `${ctx.rhrDelta > 0 ? '+' : ''}${ctx.rhrDelta} bpm`;
+        // Spiegazione fisiologica: quella di dettaglio solo se c'è un segnale di fatica, altrimenti una riga neutra
+        const physio = base.color === 'green'
+          ? `<b>Fisiologia ok</b> (HRV ${hrvS} | RHR ${rhrS}).`
+          : base.desc;
+        const pf = ctx.profile;
+        const fmtSd = v => (v > 0 ? '+' : '') + v.toFixed(2);
+        const learnHtml = (pf && Array.isArray(pf.effetto_sessioni))
+          ? `<div style="margin-top:4px; opacity:0.65; font-size:11px;">Dal suo storico (${pf.giorni_storico} gg): HRV del giorno dopo rest ${fmtSd(pf.effetto_sessioni[0])} · singolo ${fmtSd(pf.effetto_sessioni[1])} · doppio ${fmtSd(pf.effetto_sessioni[2])} SD${pf.recupero_gg_dopo_doppio ? ` · recupera un doppio in ~${pf.recupero_gg_dopo_doppio} gg` : ''}.</div>`
+          : '';
+        const desc = `<div style="font-size:15px; margin-bottom:6px;"><b>${rx.what.charAt(0).toUpperCase() + rx.what.slice(1)}</b></div>`
+          + physio
+          + `<div style="margin-top:6px; opacity:0.8; font-size:12px;">Perché: ${rx.why.join(' · ')}</div>`
+          + (rx.raceProj !== null && rx.raceProj !== undefined
+              ? `<div style="margin-top:4px; font-size:12px;">🎯 Proiezione mattina della regata: HRV ${fmtSd(rx.raceProj)} SD (obiettivo ≥ ${rx.raceTarget}) ${rx.raceProj >= rx.raceTarget ? '✅ in linea' : '⚠️ in ritardo'}</div>`
+              : '')
+          + learnHtml;
+        return { color: rx.color, title, desc, rx };
       }
 
       // Helper per contare i giorni gialli consecutivi (Functional vs Non-Functional Overreaching)
@@ -1141,7 +1360,12 @@
 
       const rStatus = rIsRed ? 'red' : (rOnlyMetabolicAmber ? 'metabolic_amber' : (rIsAmber ? 'amber' : 'green'));
       const rDir = buildPhaseDirective('riccardo', ricPhase, rStatus, {
-        hrvPct: hPct, rhrDelta: rRhrValNum, reasons: rReasons, consecYellow: rStreak, painAlert: rDol >= 3
+        hrvPct: hPct, rhrDelta: rRhrValNum, reasons: rReasons, consecYellow: rStreak, painAlert: rDol >= 3,
+        trend7Depressed: rTrend7Depressed, sleepH: rSlp,
+        sessions: (ric.attivita && ric.attivita.sessioni_gg) || null,
+        acwr: (ric.attivita && ric.attivita.acwr) ? ric.attivita.acwr.ratio : null,
+        cal: (ric.attivita && ric.attivita.blocco) || {},
+        profile: ric.profilo_carico || null
       });
       let rDayColor = rDir.color;
       let rDayTitle = rDir.title;
@@ -1325,7 +1549,12 @@
 
         const fStatusType = fIsRed ? 'red' : (fOnlyMetabolicAmber ? 'metabolic_amber' : (fIsAmber ? 'amber' : 'green'));
         const fDir = buildPhaseDirective('flavio', flaPhase, fStatusType, {
-          hrvPct: fHrvPct, rhrDelta: fRDelta, reasons: fReasons, consecYellow: fStreak, painAlert: false
+          hrvPct: fHrvPct, rhrDelta: fRDelta, reasons: fReasons, consecYellow: fStreak, painAlert: false,
+          trend7Depressed: fTrend7Depressed, sleepH: fSlpH,
+          sessions: (acts && acts.sessioni_gg) || sessionsFromHistory(fla.history),
+          acwr: (acts && acts.acwr) ? acts.acwr.ratio : null,
+          cal: (acts && acts.blocco) || {},
+          profile: fla.profilo_carico || null
         });
         fDayColor = fDir.color;
         fDayTitle = fDir.title;
