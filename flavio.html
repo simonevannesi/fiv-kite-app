@@ -937,7 +937,17 @@
         const pushSess = isRaduno ? 3 : 2;
         const cal = ctx.cal || {};
         const prof = ctx.profile || null;
-        const nrd = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? cal.next_race_days : null;
+        const isNum = v => v !== null && v !== undefined;
+        // Periodizzazione verso la Regata A: tutto (raduni, casa, Regate B) serve ad arrivare al top alla A.
+        const aDays = isNum(cal.next_a_days) ? cal.next_a_days : (cal.next_race_priority !== 'B' && isNum(cal.next_race_days) ? cal.next_race_days : null);
+        const bDays = isNum(cal.next_b_days) ? cal.next_b_days : (cal.next_race_priority === 'B' && isNum(cal.next_race_days) ? cal.next_race_days : null);
+        //  COSTRUZIONE (> 6 sett. dalla A): si spinge di più, si accetta più fatica funzionale
+        //  SVILUPPO (3-6 sett.): regole standard
+        //  RIFINITURA (15-21 gg): lo stimolo si centellina, push solo se sopra la sua norma
+        //  TAPER (<= 14 gg): taper calibrato ogni giorno sulla proiezione del mattino di regata
+        const perPhase = (aDays === null || aDays > 42) ? 'build' : (aDays > 21 ? 'develop' : (aDays > 14 ? 'sharpen' : 'taper'));
+        const thrTomorrow = { build: -1.25, develop: -1.0, sharpen: -0.75, taper: -1.0 }[perPhase];
+        let nrd = null;   // giorni alla regata che guida il taper di oggi (A o B)
         const why = [];
         let cap = 4;
         let noDouble = false;   // motivi per cui anche il "doppio non intenso" va tolto
@@ -955,7 +965,10 @@
         else if (tired) {
           const fa = assessFatigue(prof);
           fatigueVerdict = fa.verdict;
-          if (fa.verdict === 'insist') limit(fa.cap, fa.text);
+          if (fa.verdict === 'insist') {
+            if (perPhase === 'sharpen' || perPhase === 'taper') { limit(2, fa.text + ' (vicino alla A: una sessione)'); noDouble = true; }
+            else limit(fa.cap, fa.text);
+          }
           else if (fa.verdict === 'slow') limit(1, fa.text);
           else limit((ctx.consecYellow || 1) >= 3 ? 1 : 2, 'segnali di fatica (storico insufficiente per valutare la tendenza)');
         }
@@ -969,7 +982,7 @@
           if (y >= 3) limit(2, 'ieri triplo');
           else if (y >= 2 && y2 >= 2) { limit(2, 'due doppi di fila'); noDouble = true; }
           else if (y >= 2) limit(3, 'ieri doppio');
-          const win = isRaduno ? 6 : 3;
+          const win = { build: isRaduno ? 4 : 2, develop: isRaduno ? 6 : 3, sharpen: isRaduno ? 7 : 4, taper: isRaduno ? 7 : 4 }[perPhase];
           if (sd.slice(-win).some(d => (d.n || 0) >= pushSess)) limit(3, `già un push negli ultimi ${win} gg`);
         }
         const acwr = ctx.acwr;
@@ -983,7 +996,15 @@
           if (prof.sessioni_7gg_p90 && prof.sessioni_7gg > prof.sessioni_7gg_p90) {
             limit(3, `${prof.sessioni_7gg} sessioni in 7 gg, sopra il suo abituale (${prof.sessioni_7gg_p90})`);   // niente push, il doppio non intenso resta
           }
-          const m = prof.max_sessioni_sostenibili;
+          let m = prof.max_sessioni_sostenibili;
+          if (Array.isArray(prof.previsione_domani)) {   // soglia del giorno dopo che dipende dalla distanza dalla A
+            m = 0;
+            prof.previsione_domani.forEach((v, k) => { if (v >= thrTomorrow) m = k; });
+          }
+          const ad = prof.adattamento_4sett;
+          if (ad && ad.verdict === 'carico_senza_adattamento') limit(3, '4 settimane di carico senza adattamento: niente push');
+          if (ad && ad.verdict === 'affaticato') { limit(2, '4 settimane in calo: serve recuperare'); noDouble = true; }
+          if (perPhase === 'sharpen' && isNum(prof.z_oggi) && prof.z_oggi < 0) limit(3, 'rifinitura pre-taper: push solo se sopra la sua norma');
           if (m !== null && m !== undefined) {
             if (m === 0) limit(1, 'dal suo storico, oggi anche una sessione lo porterebbe troppo in basso domani');
             else if (m === 1) { limit(2, 'dal suo storico, oggi regge una sola sessione'); noDouble = true; }
@@ -992,8 +1013,10 @@
         }
 
         // 4. Calendario: Regata A = taper completo (Bosquet 2007), Regata B = solo non arrivare cotti
-        const prio = cal.next_race_priority === 'B' ? 'B' : 'A';
         let taperMode = null;
+        let prio = 'A';
+        if (aDays !== null && aDays >= 1 && aDays <= 14) { nrd = aDays; prio = 'A'; }
+        else if (bDays !== null && bDays >= 1 && bDays <= 3) { nrd = bDays; prio = 'B'; }
         if (nrd !== null && nrd >= 1) {
           if (prio === 'A') {
             if (nrd <= 3) { taperMode = 'A_late'; limit(2, `Regata A tra ${nrd} gg`); }
@@ -1057,7 +1080,7 @@
         if (!why.length) why.push('fresco e carico sostenibile');
         if (y === null) why.push('storico sessioni non disponibile');
         const choice = day === 'GOOD DAY' && !lastDays && statusType === 'green' && !ctx.trend7Depressed && !noDouble;
-        return { level: cap, day, color, what, why, taperMode, raceProj, raceTarget, choice, isRaduno, lastDays };
+        return { level: cap, day, color, what, why, taperMode, raceProj, raceTarget, choice, isRaduno, lastDays, perPhase, aDays };
       }
 
       // ===== Linguaggio per i ragazzi (app atleta): diretto, in seconda persona, niente numeri tecnici =====
@@ -1087,8 +1110,10 @@
 
       function athleteDirective(rx, cal, phaseUp) {
         const EMO = { red: '🔴', amber: '🟡', green: '🟢', gold: '🥇' };
-        const nrd = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? cal.next_race_days : null;
-        const raceName = /mondial|world/i.test(cal.next_race_title || '') ? 'al Mondiale' : (/europe/i.test(cal.next_race_title || '') ? 'all\'Europeo' : 'alla regata');
+        const useA = cal.next_a_days !== null && cal.next_a_days !== undefined;
+        const nrd = useA ? cal.next_a_days : ((cal.next_race_days !== null && cal.next_race_days !== undefined) ? cal.next_race_days : null);
+        const rTitle = (useA ? cal.next_a_title : cal.next_race_title) || '';
+        const raceName = /mondial|world/i.test(rTitle) ? 'al Mondiale' : (/europe/i.test(rTitle) ? 'all\'Europeo' : 'alla regata');
         let head, sub;
         if (rx.level < 0) {
           return { color: 'green', title: '🏁 GIORNO DI GARA',
@@ -1135,9 +1160,10 @@
         let phase = String(phaseRaw || 'Raduno');
         const up = phase.toUpperCase();
         const prio = cal.next_race_priority === 'B' ? 'B' : 'A';
+        const aDaysD = (cal.next_a_days !== null && cal.next_a_days !== undefined) ? cal.next_a_days
+          : (prio === 'A' && cal.next_race_days !== null && cal.next_race_days !== undefined ? cal.next_race_days : null);
         // Tapering automatico solo per Regata A entro 14 gg (la Regata B non fa scattare il taper)
-        if (!(up.includes('REGATA') || up.includes('GARA')) && prio === 'A' && cal.next_race_days !== null && cal.next_race_days !== undefined
-            && cal.next_race_days >= 1 && cal.next_race_days <= 14) {
+        if (!(up.includes('REGATA') || up.includes('GARA')) && aDaysD !== null && aDaysD >= 1 && aDaysD <= 14) {
           phase = 'Tapering';
         }
         ctx.inRaduno = up.includes('RADUNO');
@@ -1156,7 +1182,9 @@
           return { color: base.color, title: base.title, desc: base.desc + calLine, rx };
         }
         const EMO = { red: '🔴', amber: '🟡', green: '🟢', gold: '🥇' };
-        const raceStr = (cal.next_race_days !== null && cal.next_race_days !== undefined) ? ` · Regata ${prio} tra ${cal.next_race_days} gg` : '';
+        const PER = { build: 'COSTRUZIONE', develop: 'SVILUPPO', sharpen: 'RIFINITURA', taper: 'TAPER' };
+        const perTag = phTag.includes('TAPER') ? '' : ` · ${PER[rx.perPhase]}`;
+        const raceStr = aDaysD !== null ? `${perTag} · A tra ${aDaysD} gg` : perTag;
         const title = `${EMO[rx.color]} ${rx.day} · ${phTag}${raceStr}`;
         const hrvS = ctx.hrvPct !== null && ctx.hrvPct !== undefined ? `${ctx.hrvPct > 0 ? '+' : ''}${ctx.hrvPct}%` : '--';
         const rhrS = `${ctx.rhrDelta > 0 ? '+' : ''}${ctx.rhrDelta} bpm`;
@@ -1169,6 +1197,13 @@
         const learnHtml = (pf && Array.isArray(pf.effetto_sessioni))
           ? `<div style="margin-top:4px; opacity:0.65; font-size:11px;">Dal suo storico (${pf.giorni_storico} gg): HRV del giorno dopo rest ${fmtSd(pf.effetto_sessioni[0])} · singolo ${fmtSd(pf.effetto_sessioni[1])} · doppio ${fmtSd(pf.effetto_sessioni[2])} SD${pf.recupero_gg_dopo_doppio ? ` · recupera un doppio in ~${pf.recupero_gg_dopo_doppio} gg` : ''}.</div>`
           : '';
+        // Adattamento ultime 4 settimane (solo app coach): il carico sta producendo miglioramento?
+        const ad = pf && pf.adattamento_4sett;
+        const AD = { adattamento: '✅ si sta adattando', stabile: '➖ stabile', fresco_margine: '🔋 fresco, c\'è margine per caricare',
+                     carico_senza_adattamento: '⚠️ carico senza adattamento', affaticato: '⚠️ in calo: serve recuperare' };
+        const adaptHtml = ad
+          ? `<div style="margin-top:6px; font-size:12px;">📈 Ultime 4 settimane: <b>${AD[ad.verdict] || ad.verdict}</b> (HRV ${fmtSd(ad.hrv_delta_sd)} SD · FC riposo ${ad.rhr_delta > 0 ? '+' : ''}${ad.rhr_delta} bpm · ${ad.sess_wk_now} sess/sett${ad.sess_wk_prev !== null && ad.sess_wk_prev !== undefined ? ` vs ${ad.sess_wk_prev}` : ''})</div>`
+          : '';
         const calWarn = cal.calendar_source === 'fallback_fisso'
           ? `<div style="margin-bottom:6px; font-size:12px; color:#fcd34d;">⚠️ <b>Google Calendar non letto:</b> la fase (${phTag}) è stimata e potrebbe essere sbagliata. Se oggi è raduno o regata, il consiglio va letto con cautela.</div>`
           : '';
@@ -1178,7 +1213,7 @@
           + (rx.raceProj !== null && rx.raceProj !== undefined
               ? `<div style="margin-top:4px; font-size:12px;">🎯 Proiezione mattina della regata: HRV ${fmtSd(rx.raceProj)} SD (obiettivo ≥ ${rx.raceTarget}) ${rx.raceProj >= rx.raceTarget ? '✅ in linea' : '⚠️ in ritardo'}</div>`
               : '')
-          + learnHtml + calLine;
+          + adaptHtml + learnHtml + calLine;
         return { color: rx.color, title, desc, rx };
       }
 
