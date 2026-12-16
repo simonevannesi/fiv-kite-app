@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T22:31:16.031387+01:00",
-    "generated_display": "16/12/2026 22:31",
-    "today_iso": "2026-12-16",
+    "generated_at": "2026-12-17T00:46:36.940264+01:00",
+    "generated_display": "17/12/2026 00:46",
+    "today_iso": "2026-12-17",
     "flavio_synced": true,
     "athlete": "flavio"
   },
@@ -18,9 +18,9 @@
         "baseline_high": 59,
         "weekly": 41,
         "status": "LOW",
-        "ln_baseline": 47.9,
-        "ln_low": 43.4,
-        "ln_high": 52.9,
+        "ln_baseline": 48.0,
+        "ln_low": 43.5,
+        "ln_high": 53.0,
         "ln_red_low": 39.4,
         "ln_trend7_low": 44.9,
         "hrv_7gg_ln": 40.9
@@ -220,17 +220,6 @@
       ]
     },
     "history": [
-      {
-        "date": "2026-10-18",
-        "label": "18/10",
-        "hrv": 44,
-        "hrv_status": "NONE",
-        "rhr": 59,
-        "sleep_h": 8.17,
-        "sleep_score": 79,
-        "activity_h": 0,
-        "activity_desc": ""
-      },
       {
         "date": "2026-10-19",
         "label": "19/10",
@@ -879,21 +868,32 @@
         "sleep_score": 84,
         "activity_h": 2.0,
         "activity_desc": "Acqua 2.0h"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "17/12",
+        "hrv": null,
+        "hrv_status": null,
+        "rhr": null,
+        "sleep_h": null,
+        "sleep_score": null,
+        "activity_h": 0,
+        "activity_desc": ""
       }
     ],
     "profilo_carico": {
       "giorni_storico": 50,
       "adattamento_4sett": {
-        "hrv_delta_sd": -1.11,
-        "rhr_delta": 1.0,
-        "sess_wk_now": 8.8,
-        "sess_wk_prev": 6.0,
+        "hrv_delta_sd": -1.02,
+        "rhr_delta": 1.6,
+        "sess_wk_now": 9.0,
+        "sess_wk_prev": 5.8,
         "verdict": "carico_senza_adattamento"
       },
-      "z_trend": 0.59,
-      "cv7": 1.96,
+      "z_trend": 0.52,
+      "cv7": 1.7,
       "cv_base": 2.71,
-      "rhr_trend": -1.4,
+      "rhr_trend": -1.8,
       "sessioni_7gg": 10,
       "sessioni_7gg_p90": 10.0,
       "effetto_sessioni": [
@@ -911,18 +911,13 @@
         1
       ],
       "errore_sd": 1.05,
-      "z_oggi": -1.08,
-      "sessioni_ieri": 2,
-      "previsione_domani": [
-        -0.33,
-        -0.55,
-        -0.86,
-        -1.16
-      ],
-      "max_sessioni_sostenibili": 2,
+      "z_oggi": null,
+      "sessioni_ieri": 1,
+      "previsione_domani": null,
+      "max_sessioni_sostenibili": null,
       "recupero_gg_dopo_doppio": 1.4,
-      "sessioni_sett_28gg": 9.0,
-      "sessioni_sett_180gg": 7.0
+      "sessioni_sett_28gg": 8.5,
+      "sessioni_sett_180gg": 6.9
     }
   },
   "riccardo": {
