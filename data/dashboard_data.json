@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T22:31:16.031387+01:00",
-    "generated_display": "16/12/2026 22:31",
-    "today_iso": "2026-12-16",
-    "riccardo_synced": true,
+    "generated_at": "2026-12-17T00:46:36.940264+01:00",
+    "generated_display": "17/12/2026 00:46",
+    "today_iso": "2026-12-17",
+    "riccardo_synced": false,
     "flavio_synced": true
   },
   "riccardo": {
     "oggi": {
       "data": "2026-12-16",
-      "synced_today": true,
+      "synced_today": false,
       "recovery": 65.0,
       "hrv": 90.1,
       "rhr": 56.0,
@@ -87,11 +87,11 @@
         "avg_km7": 0.0,
         "sum_load7": 145,
         "avg30": 1.16,
-        "n30": 16,
-        "sess_wk_30": 3.7,
-        "h_wk_30": 4.33,
+        "n30": 15,
+        "sess_wk_30": 3.5,
+        "h_wk_30": 4.05,
         "km_wk_30": 0.0,
-        "load_wk_30": 90,
+        "load_wk_30": 88,
         "avg180": 1.15,
         "n180": 62,
         "sess_wk_180": 2.4,
@@ -99,26 +99,26 @@
         "load_wk_180": 56
       },
       "acqua": {
-        "ieri_dur": 1.36,
-        "ieri_km": 41.6,
-        "ieri_hr": 148,
-        "avg7": 1.83,
+        "ieri_dur": 1.95,
+        "ieri_km": 64.5,
+        "ieri_hr": 146,
+        "avg7": 1.87,
         "n7": 7,
-        "sum_dur7": 12.84,
-        "sum_km7": 323.1,
-        "avg_km7": 46.2,
-        "sum_load7": 456,
-        "avg30": 1.7,
+        "sum_dur7": 13.06,
+        "sum_km7": 337.8,
+        "avg_km7": 48.3,
+        "sum_load7": 580,
+        "avg30": 1.69,
         "n30": 17,
         "sess_wk_30": 4.0,
-        "h_wk_30": 6.74,
-        "km_wk_30": 183.9,
-        "load_wk_30": 324,
-        "avg180": 1.78,
+        "h_wk_30": 6.69,
+        "km_wk_30": 184.8,
+        "load_wk_30": 358,
+        "avg180": 1.76,
         "n180": 57,
         "sess_wk_180": 2.2,
-        "km_wk_180": 114.5,
-        "load_wk_180": 113
+        "km_wk_180": 113.4,
+        "load_wk_180": 117
       },
       "cardio": {
         "ieri_dur": 0.0,
@@ -157,51 +157,44 @@
             15
           ],
           "60gg": [
-            84,
-            400,
-            478,
-            194,
-            67
+            62,
+            354,
+            436,
+            127,
+            48
           ]
         }
       },
       "acwr": {
-        "ratio": 1.09,
-        "load_7gg": 634.0,
-        "load_28gg_wk": 581.3
+        "ratio": 1.21,
+        "load_7gg": 757.7,
+        "load_28gg_wk": 624.8
       },
       "blocco": {
         "label": "Raduno",
         "start": "2026-12-07",
-        "days": 9,
-        "kite_km_tot": 342.8,
-        "kite_km_day": 38.1,
+        "days": 10,
+        "kite_km_tot": 407.3,
+        "kite_km_day": 40.7,
         "dry_h_tot": 6.4,
-        "dry_h_day": 0.71,
-        "next_race_days": 29,
+        "dry_h_day": 0.64,
+        "next_race_days": 28,
         "next_race_start": "2027-01-14",
         "block_end": "2026-12-21",
-        "days_to_block_end": 5,
+        "days_to_block_end": 4,
         "tomorrow_label": "Raduno",
         "calendar_source": "google_ics",
         "next_race_priority": "A",
         "event_title": "Trasferta Fortaleza no bike maybe run yes gym",
         "next_race_title": "Mondiale Regata A",
-        "next_a_days": 29,
+        "next_a_days": 28,
         "next_a_start": "2027-01-14",
         "next_a_title": "Mondiale Regata A",
-        "next_b_days": 100,
+        "next_b_days": 99,
         "next_b_start": "2027-03-26",
         "next_b_title": "Regata B Palma"
       },
       "sessioni_gg": [
-        {
-          "date": "2026-12-09",
-          "n": 1,
-          "cats": [
-            "Acqua"
-          ]
-        },
         {
           "date": "2026-12-10",
           "n": 2,
@@ -249,22 +242,17 @@
             "Palestra",
             "Acqua"
           ]
+        },
+        {
+          "date": "2026-12-16",
+          "n": 1,
+          "cats": [
+            "Acqua"
+          ]
         }
       ]
     },
     "history": [
-      {
-        "date": "2026-10-18",
-        "label": "18/10",
-        "recovery": 43.0,
-        "hrv": 78.2,
-        "rhr": 59.0,
-        "sleep_h": 8.48,
-        "weight": 100.7,
-        "pain": null,
-        "points_pct": 90,
-        "tipo": "Autogestito"
-      },
       {
         "date": "2026-10-19",
         "label": "19/10",
@@ -972,21 +960,33 @@
         "pain": null,
         "points_pct": null,
         "tipo": null
+      },
+      {
+        "date": "2026-12-17",
+        "label": "17/12",
+        "recovery": null,
+        "hrv": null,
+        "rhr": null,
+        "sleep_h": null,
+        "weight": null,
+        "pain": null,
+        "points_pct": null,
+        "tipo": null
       }
     ],
     "profilo_carico": {
       "giorni_storico": 193,
       "adattamento_4sett": {
-        "hrv_delta_sd": 0.77,
-        "rhr_delta": -2.0,
-        "sess_wk_now": 9.5,
+        "hrv_delta_sd": 0.8,
+        "rhr_delta": -2.2,
+        "sess_wk_now": 9.8,
         "sess_wk_prev": 6.5,
         "verdict": "adattamento"
       },
-      "z_trend": 0.46,
-      "cv7": 2.61,
+      "z_trend": -1.13,
+      "cv7": 2.85,
       "cv_base": 2.76,
-      "rhr_trend": -2.7,
+      "rhr_trend": -0.2,
       "sessioni_7gg": 13,
       "sessioni_7gg_p90": 9.0,
       "effetto_sessioni": [
@@ -1004,18 +1004,13 @@
         2
       ],
       "errore_sd": 1.02,
-      "z_oggi": -0.37,
-      "sessioni_ieri": 2,
-      "previsione_domani": [
-        0.07,
-        -0.23,
-        -0.63,
-        -0.93
-      ],
-      "max_sessioni_sostenibili": 3,
+      "z_oggi": null,
+      "sessioni_ieri": 1,
+      "previsione_domani": null,
+      "max_sessioni_sostenibili": null,
       "recupero_gg_dopo_doppio": 1.7,
-      "sessioni_sett_28gg": 9.8,
-      "sessioni_sett_180gg": 5.4
+      "sessioni_sett_28gg": 9.2,
+      "sessioni_sett_180gg": 5.3
     }
   },
   "flavio": {
@@ -1030,9 +1025,9 @@
         "baseline_high": 59,
         "weekly": 41,
         "status": "LOW",
-        "ln_baseline": 47.9,
-        "ln_low": 43.4,
-        "ln_high": 52.9,
+        "ln_baseline": 48.0,
+        "ln_low": 43.5,
+        "ln_high": 53.0,
         "ln_red_low": 39.4,
         "ln_trend7_low": 44.9,
         "hrv_7gg_ln": 40.9
@@ -1232,17 +1227,6 @@
       ]
     },
     "history": [
-      {
-        "date": "2026-10-18",
-        "label": "18/10",
-        "hrv": 44,
-        "hrv_status": "NONE",
-        "rhr": 59,
-        "sleep_h": 8.17,
-        "sleep_score": 79,
-        "activity_h": 0,
-        "activity_desc": ""
-      },
       {
         "date": "2026-10-19",
         "label": "19/10",
@@ -1891,21 +1875,32 @@
         "sleep_score": 84,
         "activity_h": 2.0,
         "activity_desc": "Acqua 2.0h"
+      },
+      {
+        "date": "2026-12-17",
+        "label": "17/12",
+        "hrv": null,
+        "hrv_status": null,
+        "rhr": null,
+        "sleep_h": null,
+        "sleep_score": null,
+        "activity_h": 0,
+        "activity_desc": ""
       }
     ],
     "profilo_carico": {
       "giorni_storico": 50,
       "adattamento_4sett": {
-        "hrv_delta_sd": -1.11,
-        "rhr_delta": 1.0,
-        "sess_wk_now": 8.8,
-        "sess_wk_prev": 6.0,
+        "hrv_delta_sd": -1.02,
+        "rhr_delta": 1.6,
+        "sess_wk_now": 9.0,
+        "sess_wk_prev": 5.8,
         "verdict": "carico_senza_adattamento"
       },
-      "z_trend": 0.59,
-      "cv7": 1.96,
+      "z_trend": 0.52,
+      "cv7": 1.7,
       "cv_base": 2.71,
-      "rhr_trend": -1.4,
+      "rhr_trend": -1.8,
       "sessioni_7gg": 10,
       "sessioni_7gg_p90": 10.0,
       "effetto_sessioni": [
@@ -1923,18 +1918,13 @@
         1
       ],
       "errore_sd": 1.05,
-      "z_oggi": -1.08,
-      "sessioni_ieri": 2,
-      "previsione_domani": [
-        -0.33,
-        -0.55,
-        -0.86,
-        -1.16
-      ],
-      "max_sessioni_sostenibili": 2,
+      "z_oggi": null,
+      "sessioni_ieri": 1,
+      "previsione_domani": null,
+      "max_sessioni_sostenibili": null,
       "recupero_gg_dopo_doppio": 1.4,
-      "sessioni_sett_28gg": 9.0,
-      "sessioni_sett_180gg": 7.0
+      "sessioni_sett_28gg": 8.5,
+      "sessioni_sett_180gg": 6.9
     }
   }
 }
