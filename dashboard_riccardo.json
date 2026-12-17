@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T19:13:49.448068+01:00",
-    "generated_display": "17/12/2026 19:13",
+    "generated_at": "2026-12-17T22:48:40.291775+01:00",
+    "generated_display": "17/12/2026 22:48",
     "today_iso": "2026-12-17",
     "riccardo_synced": true,
     "athlete": "riccardo"
@@ -1014,7 +1014,7 @@
       ],
       "max_sessioni_sostenibili": 3,
       "recupero_gg_dopo_doppio": 1.7,
-      "sessioni_sett_28gg": 9.5,
+      "sessioni_sett_28gg": 9.8,
       "sessioni_sett_180gg": 5.4
     }
   },
