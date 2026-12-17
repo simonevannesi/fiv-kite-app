@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-17T17:05:09.330200+01:00",
-    "generated_display": "17/12/2026 17:05",
+    "generated_at": "2026-12-17T18:16:54.320856+01:00",
+    "generated_display": "17/12/2026 18:16",
     "today_iso": "2026-12-17",
     "flavio_synced": true,
     "athlete": "flavio"
@@ -250,8 +250,8 @@
         "rhr": 61,
         "sleep_h": 7.57,
         "sleep_score": 93,
-        "activity_h": 1.13,
-        "activity_desc": "Palestra 1.13h"
+        "activity_h": 0,
+        "activity_desc": ""
       },
       {
         "date": "2026-10-22",
@@ -877,8 +877,8 @@
         "rhr": 54,
         "sleep_h": 7.88,
         "sleep_score": 95,
-        "activity_h": 0,
-        "activity_desc": ""
+        "activity_h": 2.73,
+        "activity_desc": "Acqua 2.73h"
       }
     ],
     "profilo_carico": {
@@ -921,7 +921,7 @@
       ],
       "max_sessioni_sostenibili": 3,
       "recupero_gg_dopo_doppio": 1.4,
-      "sessioni_sett_28gg": 8.5,
+      "sessioni_sett_28gg": 8.8,
       "sessioni_sett_180gg": 6.9
     }
   },
