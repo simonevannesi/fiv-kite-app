@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T16:46:53.501358+01:00",
-    "generated_display": "23/12/2026 16:46",
+    "generated_at": "2026-12-23T17:05:52.731119+01:00",
+    "generated_display": "23/12/2026 17:05",
     "today_iso": "2026-12-23",
     "flavio_synced": true,
     "athlete": "flavio"
@@ -289,8 +289,8 @@
         "rhr": 55,
         "sleep_h": 8.28,
         "sleep_score": 85,
-        "activity_h": 1.29,
-        "activity_desc": "Palestra 1.29h"
+        "activity_h": 0,
+        "activity_desc": ""
       },
       {
         "date": "2026-11-01",
@@ -872,8 +872,8 @@
         "rhr": 54,
         "sleep_h": 8.18,
         "sleep_score": 85,
-        "activity_h": 0,
-        "activity_desc": ""
+        "activity_h": 1.12,
+        "activity_desc": "Palestra 1.12h"
       }
     ],
     "profilo_carico": {
@@ -882,7 +882,7 @@
         "hrv_delta_sd": -1.04,
         "rhr_delta": 1.9,
         "sess_wk_now": 8.0,
-        "sess_wk_prev": 7.0,
+        "sess_wk_prev": 6.8,
         "verdict": "carico_senza_adattamento"
       },
       "z_trend": -0.56,
@@ -894,14 +894,14 @@
       "effetto_sessioni": [
         -0.03,
         -0.24,
-        -0.49,
-        -0.79
+        -0.5,
+        -0.8
       ],
       "effetto_ieri": 0.0,
       "persistenza": 0.32,
       "campioni_per_livello": [
-        16,
-        23,
+        17,
+        22,
         17,
         1
       ],
@@ -911,12 +911,12 @@
       "previsione_domani": [
         -0.11,
         -0.32,
-        -0.57,
-        -0.87
+        -0.58,
+        -0.88
       ],
       "max_sessioni_sostenibili": 3,
       "recupero_gg_dopo_doppio": 1.4,
-      "sessioni_sett_28gg": 7.2,
+      "sessioni_sett_28gg": 7.5,
       "sessioni_sett_180gg": 6.3
     }
   },
