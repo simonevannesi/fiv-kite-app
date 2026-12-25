@@ -1,33 +1,33 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T23:30:46.282172+01:00",
-    "generated_display": "24/12/2026 23:30",
-    "today_iso": "2026-12-24",
+    "generated_at": "2026-12-25T16:02:13.762849+01:00",
+    "generated_display": "25/12/2026 16:02",
+    "today_iso": "2026-12-25",
     "riccardo_synced": true,
     "athlete": "riccardo"
   },
   "riccardo": {
     "oggi": {
-      "data": "2026-12-24",
+      "data": "2026-12-25",
       "synced_today": true,
-      "recovery": 92.0,
-      "hrv": 115.2,
+      "recovery": 87.0,
+      "hrv": 110.4,
       "rhr": 49.0,
-      "sleep_h": 8.09,
-      "bed_time": "23:04",
-      "wake_time": "07:40",
+      "sleep_h": 8.1,
+      "bed_time": "01:00",
+      "wake_time": "09:52",
       "hrv_baseline": 95.9,
       "hrv_baseline_low": 87.5,
-      "hrv_baseline_high": 105.1,
+      "hrv_baseline_high": 105.2,
       "hrv_red_low": 79.8,
       "hrv_trend7_low": 90.2,
-      "hrv_3gg": 103.4,
-      "hrv_7gg": 101.3,
-      "sonno_7gg": 6.68,
-      "recovery_baseline": 67.6,
-      "rhr_baseline": 53.8,
-      "rhr_sd_60": 3.14,
-      "resp_rate": 13.0,
+      "hrv_3gg": 110.9,
+      "hrv_7gg": 102.9,
+      "sonno_7gg": 6.88,
+      "recovery_baseline": 67.7,
+      "rhr_baseline": 53.9,
+      "rhr_sd_60": 3.11,
+      "resp_rate": 12.8,
       "resp_rate_baseline": 13.0
     },
     "peso": {
@@ -45,7 +45,7 @@
       "dettagli": [
         [
           "Fitness (Garmin)",
-          "+5 / 5 pt 🟢 (Palestra 1.37h completato)"
+          "+5 / 5 pt 🟢 (Palestra 1.09h completato)"
         ],
         [
           "Fisio & Piedi",
@@ -77,43 +77,43 @@
     },
     "attivita": {
       "palestra": {
-        "ieri_dur": 1.37,
+        "ieri_dur": 1.09,
         "ieri_km": 0.0,
-        "ieri_hr": 102,
-        "avg7": 1.5,
+        "ieri_hr": 105,
+        "avg7": 1.25,
         "n7": 4,
-        "sum_dur7": 6.02,
+        "sum_dur7": 5.02,
         "sum_km7": 0.0,
         "avg_km7": 0.0,
-        "sum_load7": 202,
-        "avg30": 1.22,
+        "sum_load7": 120,
+        "avg30": 1.23,
         "n30": 17,
         "sess_wk_30": 4.0,
         "h_wk_30": 4.86,
         "km_wk_30": 0.0,
-        "load_wk_30": 131,
+        "load_wk_30": 133,
         "avg180": 1.17,
         "n180": 65,
         "sess_wk_180": 2.5,
         "km_wk_180": 0.1,
-        "load_wk_180": 61
+        "load_wk_180": 62
       },
       "acqua": {
         "ieri_dur": 0.0,
         "ieri_km": 0.0,
         "ieri_hr": null,
-        "avg7": 2.16,
-        "n7": 2,
-        "sum_dur7": 4.31,
-        "sum_km7": 125.5,
-        "avg_km7": 62.8,
-        "sum_load7": 406,
+        "avg7": 1.86,
+        "n7": 1,
+        "sum_dur7": 1.86,
+        "sum_km7": 50.0,
+        "avg_km7": 50.0,
+        "sum_load7": 196,
         "avg30": 1.76,
-        "n30": 13,
-        "sess_wk_30": 3.0,
-        "h_wk_30": 5.32,
-        "km_wk_30": 146.1,
-        "load_wk_30": 322,
+        "n30": 12,
+        "sess_wk_30": 2.8,
+        "h_wk_30": 4.91,
+        "km_wk_30": 132.1,
+        "load_wk_30": 294,
         "avg180": 1.73,
         "n180": 55,
         "sess_wk_180": 2.1,
@@ -166,19 +166,19 @@
         }
       },
       "acwr": {
-        "ratio": 1.15,
-        "load_7gg": 608.7,
-        "load_28gg_wk": 530.4
+        "ratio": 0.59,
+        "load_7gg": 315.5,
+        "load_28gg_wk": 538.5
       },
       "blocco": {
         "label": "Casa",
         "start": "2026-12-22",
-        "days": 3,
+        "days": 4,
         "kite_km_tot": 0.0,
         "kite_km_day": 0.0,
-        "dry_h_tot": 1.4,
-        "dry_h_day": 0.47,
-        "next_race_days": 21,
+        "dry_h_tot": 2.5,
+        "dry_h_day": 0.62,
+        "next_race_days": 20,
         "next_race_start": "2027-01-14",
         "block_end": null,
         "days_to_block_end": null,
@@ -187,22 +187,14 @@
         "next_race_priority": "A",
         "event_title": null,
         "next_race_title": "Mondiale Regata A",
-        "next_a_days": 21,
+        "next_a_days": 20,
         "next_a_start": "2027-01-14",
         "next_a_title": "Mondiale Regata A",
-        "next_b_days": 92,
+        "next_b_days": 91,
         "next_b_start": "2027-03-26",
         "next_b_title": "Regata B Palma"
       },
       "sessioni_gg": [
-        {
-          "date": "2026-12-17",
-          "n": 2,
-          "cats": [
-            "Palestra",
-            "Acqua"
-          ]
-        },
         {
           "date": "2026-12-18",
           "n": 2,
@@ -239,22 +231,17 @@
           "cats": [
             "Palestra"
           ]
+        },
+        {
+          "date": "2026-12-24",
+          "n": 1,
+          "cats": [
+            "Palestra"
+          ]
         }
       ]
     },
     "history": [
-      {
-        "date": "2026-10-26",
-        "label": "26/10",
-        "recovery": 75.0,
-        "hrv": 106.5,
-        "rhr": 48.0,
-        "sleep_h": 7.82,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
-      },
       {
         "date": "2026-10-27",
         "label": "27/10",
@@ -962,22 +949,34 @@
         "pain": null,
         "points_pct": null,
         "tipo": null
+      },
+      {
+        "date": "2026-12-25",
+        "label": "25/12",
+        "recovery": 87.0,
+        "hrv": 110.4,
+        "rhr": 49.0,
+        "sleep_h": 8.1,
+        "weight": null,
+        "pain": null,
+        "points_pct": null,
+        "tipo": null
       }
     ],
     "profilo_carico": {
-      "giorni_storico": 201,
+      "giorni_storico": 202,
       "adattamento_4sett": {
-        "hrv_delta_sd": 0.63,
-        "rhr_delta": -4.6,
-        "sess_wk_now": 8.0,
+        "hrv_delta_sd": 0.4,
+        "rhr_delta": -3.7,
+        "sess_wk_now": 8.2,
         "sess_wk_prev": 9.0,
         "verdict": "adattamento"
       },
-      "z_trend": 0.18,
-      "cv7": 2.89,
+      "z_trend": 1.01,
+      "cv7": 2.98,
       "cv_base": 2.8,
-      "rhr_trend": -1.2,
-      "sessioni_7gg": 6,
+      "rhr_trend": -2.6,
+      "sessioni_7gg": 5,
       "sessioni_7gg_p90": 9.0,
       "effetto_sessioni": [
         0.14,
@@ -986,26 +985,26 @@
         -0.9
       ],
       "effetto_ieri": 0.0,
-      "persistenza": 0.12,
+      "persistenza": 0.13,
       "campioni_per_livello": [
         83,
-        80,
+        81,
         36,
         2
       ],
       "errore_sd": 1.02,
-      "z_oggi": 1.35,
+      "z_oggi": 0.93,
       "sessioni_ieri": 1,
       "previsione_domani": [
-        0.31,
-        0.0,
-        -0.43,
-        -0.73
+        0.26,
+        -0.04,
+        -0.48,
+        -0.78
       ],
       "max_sessioni_sostenibili": 3,
       "recupero_gg_dopo_doppio": 1.7,
-      "sessioni_sett_28gg": 8.2,
-      "sessioni_sett_180gg": 5.4
+      "sessioni_sett_28gg": 8.0,
+      "sessioni_sett_180gg": 5.3
     }
   },
   "flavio": {
