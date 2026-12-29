@@ -1,17 +1,17 @@
 {
   "meta": {
-    "generated_at": "2026-12-29T00:12:49.092211+01:00",
-    "generated_display": "29/12/2026 00:12",
+    "generated_at": "2026-12-29T02:30:41.428132+01:00",
+    "generated_display": "29/12/2026 02:30",
     "today_iso": "2026-12-29",
-    "flavio_synced": true,
+    "flavio_synced": false,
     "athlete": "flavio"
   },
   "flavio": {
     "disponibile": true,
-    "synced_today": true,
+    "synced_today": false,
     "oggi": {
       "data": "2026-12-28",
-      "synced_today": true,
+      "synced_today": false,
       "hrv": {
         "val": 37,
         "baseline_low": 45,
@@ -27,18 +27,18 @@
       },
       "rhr": {
         "val": 59,
-        "baseline_30gg": 56.0,
-        "baseline_7gg": 57.0,
-        "sd_60gg": 2.31
+        "baseline_30gg": 56.1,
+        "baseline_7gg": 57.3,
+        "sd_60gg": 2.34
       },
       "sonno": {
         "ore": 6.27,
         "score": 70,
         "qual": "FAIR",
-        "baseline_ore_30gg": 7.27,
+        "baseline_ore_30gg": 7.25,
         "baseline_score_30gg": 78,
-        "baseline_ore_7gg": 6.18,
-        "baseline_score_7gg": 67
+        "baseline_ore_7gg": 6.13,
+        "baseline_score_7gg": 66
       },
       "resp_rate": {
         "val": 15.0,
@@ -47,23 +47,23 @@
     },
     "attivita": {
       "palestra": {
-        "ieri_dur": 0.0,
+        "ieri_dur": 1.63,
         "ieri_km": 0.0,
         "ieri_hr": null,
-        "avg7": 1.15,
+        "avg7": 1.26,
         "n7": 5,
-        "sum_dur7": 5.75,
+        "sum_dur7": 6.3,
         "sum_km7": 0.0,
         "avg_km7": 0.0,
-        "sum_load7": 34,
-        "avg30": 1.14,
+        "sum_load7": 27,
+        "avg30": 1.15,
         "n30": 19,
         "sess_wk_30": 4.4,
-        "h_wk_30": 5.04,
+        "h_wk_30": 5.08,
         "km_wk_30": 0.0,
-        "load_wk_30": 34,
-        "avg180": 1.22,
-        "n180": 40,
+        "load_wk_30": 32,
+        "avg180": 1.23,
+        "n180": 41,
         "sess_wk_180": 1.6,
         "km_wk_180": 0.0,
         "load_wk_180": 12
@@ -91,9 +91,9 @@
         "load_wk_180": 81
       },
       "cardio": {
-        "ieri_dur": 0.75,
+        "ieri_dur": 0.0,
         "ieri_km": 0.0,
-        "ieri_hr": 121,
+        "ieri_hr": null,
         "avg7": 0.75,
         "n7": 1,
         "sum_dur7": 0.75,
@@ -120,9 +120,9 @@
             0
           ],
           "28gg": [
-            23,
-            103,
-            3,
+            19,
+            68,
+            1,
             0,
             0
           ],
@@ -136,19 +136,19 @@
         }
       },
       "acwr": {
-        "ratio": 0.26,
-        "load_7gg": 52.5,
-        "load_28gg_wk": 203.1
+        "ratio": 0.23,
+        "load_7gg": 45.6,
+        "load_28gg_wk": 194.3
       },
       "blocco": {
         "label": "Casa",
         "start": "2026-12-22",
-        "days": 7,
+        "days": 8,
         "kite_km_tot": 0.0,
         "kite_km_day": 0.0,
-        "dry_h_tot": 5.4,
-        "dry_h_day": 0.77,
-        "next_race_days": 17,
+        "dry_h_tot": 7.0,
+        "dry_h_day": 0.88,
+        "next_race_days": 16,
         "next_race_start": "2027-01-14",
         "block_end": null,
         "days_to_block_end": null,
@@ -157,21 +157,14 @@
         "next_race_priority": "A",
         "event_title": null,
         "next_race_title": "Mondiale Regata A",
-        "next_a_days": 17,
+        "next_a_days": 16,
         "next_a_start": "2027-01-14",
         "next_a_title": "Mondiale Regata A",
-        "next_b_days": 88,
+        "next_b_days": 87,
         "next_b_start": "2027-03-26",
         "next_b_title": "Regata B Palma"
       },
       "sessioni_gg": [
-        {
-          "date": "2026-12-21",
-          "n": 1,
-          "cats": [
-            "Palestra"
-          ]
-        },
         {
           "date": "2026-12-22",
           "n": 0,
@@ -210,6 +203,13 @@
           "n": 1,
           "cats": [
             "Cardio"
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "n": 1,
+          "cats": [
+            "Palestra"
           ]
         }
       ]
