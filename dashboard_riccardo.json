@@ -1,33 +1,33 @@
 {
   "meta": {
-    "generated_at": "2026-12-31T00:45:04.558572+01:00",
-    "generated_display": "31/12/2026 00:45",
+    "generated_at": "2026-12-31T09:57:50.938976+01:00",
+    "generated_display": "31/12/2026 09:57",
     "today_iso": "2026-12-31",
-    "riccardo_synced": false,
+    "riccardo_synced": true,
     "athlete": "riccardo"
   },
   "riccardo": {
     "oggi": {
-      "data": "2026-12-30",
-      "synced_today": false,
-      "recovery": 67.0,
-      "hrv": 107.1,
-      "rhr": 52.0,
-      "sleep_h": 6.92,
-      "bed_time": "23:52",
-      "wake_time": "07:21",
-      "hrv_baseline": 96.9,
-      "hrv_baseline_low": 88.7,
-      "hrv_baseline_high": 105.8,
-      "hrv_red_low": 81.2,
-      "hrv_trend7_low": 91.4,
-      "hrv_3gg": 102.2,
-      "hrv_7gg": 103.7,
-      "sonno_7gg": 7.3,
+      "data": "2026-12-31",
+      "synced_today": true,
+      "recovery": 32.0,
+      "hrv": 81.1,
+      "rhr": 55.0,
+      "sleep_h": 5.98,
+      "bed_time": "01:11",
+      "wake_time": "07:54",
+      "hrv_baseline": 96.4,
+      "hrv_baseline_low": 88.2,
+      "hrv_baseline_high": 105.4,
+      "hrv_red_low": 80.7,
+      "hrv_trend7_low": 90.9,
+      "hrv_3gg": 98.1,
+      "hrv_7gg": 98.8,
+      "sonno_7gg": 7.0,
       "recovery_baseline": 68.0,
-      "rhr_baseline": 53.6,
-      "rhr_sd_60": 3.12,
-      "resp_rate": 12.8,
+      "rhr_baseline": 53.7,
+      "rhr_sd_60": 3.09,
+      "resp_rate": 13.1,
       "resp_rate_baseline": 13.0
     },
     "peso": {
@@ -45,7 +45,7 @@
       "dettagli": [
         [
           "Fitness (Garmin)",
-          "+5 / 5 pt 🟢 (Palestra 1.01h completato)"
+          "+5 / 5 pt 🟢 (Palestra 0.76h completato)"
         ],
         [
           "Fisio & Piedi",
@@ -957,10 +957,10 @@
       {
         "date": "2026-12-31",
         "label": "31/12",
-        "recovery": null,
-        "hrv": null,
-        "rhr": null,
-        "sleep_h": null,
+        "recovery": 32.0,
+        "hrv": 81.1,
+        "rhr": 55.0,
+        "sleep_h": 5.98,
         "weight": null,
         "pain": null,
         "points_pct": null,
@@ -968,39 +968,44 @@
       }
     ],
     "profilo_carico": {
-      "giorni_storico": 207,
+      "giorni_storico": 208,
       "adattamento_4sett": {
-        "hrv_delta_sd": 0.43,
-        "rhr_delta": -2.2,
+        "hrv_delta_sd": 0.15,
+        "rhr_delta": -1.6,
         "sess_wk_now": 7.8,
         "sess_wk_prev": 9.2,
-        "verdict": "adattamento"
+        "verdict": "stabile"
       },
-      "z_trend": 0.62,
-      "cv7": 1.51,
+      "z_trend": -0.12,
+      "cv7": 2.32,
       "cv_base": 2.76,
-      "rhr_trend": 2.8,
+      "rhr_trend": 3.6,
       "sessioni_7gg": 7,
       "sessioni_7gg_p90": 9.0,
       "effetto_sessioni": [
         0.14,
         -0.14,
-        -0.6,
-        -0.9
+        -0.62,
+        -0.92
       ],
       "effetto_ieri": 0.0,
       "persistenza": 0.13,
       "campioni_per_livello": [
         84,
         85,
-        36,
+        37,
         2
       ],
       "errore_sd": 1.01,
-      "z_oggi": null,
+      "z_oggi": -1.45,
       "sessioni_ieri": 2,
-      "previsione_domani": null,
-      "max_sessioni_sostenibili": null,
+      "previsione_domani": [
+        -0.05,
+        -0.32,
+        -0.81,
+        -1.11
+      ],
+      "max_sessioni_sostenibili": 2,
       "recupero_gg_dopo_doppio": 1.7,
       "sessioni_sett_28gg": 7.5,
       "sessioni_sett_180gg": 5.4
