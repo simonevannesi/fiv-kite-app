@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2027-01-02T13:01:09.154159+01:00",
-    "generated_display": "02/01/2027 13:01",
+    "generated_at": "2027-01-02T14:01:36.379395+01:00",
+    "generated_display": "02/01/2027 14:01",
     "today_iso": "2027-01-02",
     "riccardo_synced": true,
     "flavio_synced": false
@@ -31,17 +31,17 @@
       "resp_rate_baseline": 13.0
     },
     "peso": {
-      "ultimo": 102.8,
-      "media_3gg": 102.7,
-      "media_30gg": 102.96,
-      "delta_30gg": -0.26,
+      "ultimo": 105.1,
+      "media_3gg": 104.03,
+      "media_30gg": 103.58,
+      "delta_30gg": 0.45,
       "target_min": 103.0,
       "target_max": 105.0
     },
     "punti_ieri": {
       "tipo": "HOME",
       "max": 10,
-      "fatti": 4,
+      "fatti": 0,
       "dettagli": [
         [
           "Fitness (Garmin)",
@@ -49,11 +49,11 @@
         ],
         [
           "Fisio & Piedi",
-          "+3 / 3 pt 🟢 (Dolore: 1/5)"
+          "+0 / 3 pt 🔴 (Dolore: 1/5)"
         ],
         [
           "Cura Foil",
-          "+1 / 1 pt 🟢"
+          "+0 / 1 pt 🔴"
         ],
         [
           "Tattica & Video",
@@ -62,7 +62,7 @@
       ],
       "dolore": 1
     },
-    "trend_punti_7gg_pct": 20,
+    "trend_punti_7gg_pct": 21,
     "dolore_oggi": "1.0",
     "nota_dolore": null,
     "quiver": {
@@ -837,10 +837,10 @@
         "hrv": 107.1,
         "rhr": 51.0,
         "sleep_h": 9.28,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "weight": 102.4,
+        "pain": 1.0,
+        "points_pct": 10,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-24",
@@ -850,9 +850,9 @@
         "rhr": 49.0,
         "sleep_h": 8.09,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 0,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-25",
@@ -861,10 +861,10 @@
         "hrv": 110.4,
         "rhr": 49.0,
         "sleep_h": 8.1,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "weight": 104.6,
+        "pain": 1.0,
+        "points_pct": 0,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-26",
@@ -874,9 +874,9 @@
         "rhr": 49.0,
         "sleep_h": 6.81,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 30,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-27",
@@ -886,9 +886,9 @@
         "rhr": 51.0,
         "sleep_h": 7.04,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 30,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-28",
@@ -897,10 +897,10 @@
         "hrv": 93.4,
         "rhr": 50.0,
         "sleep_h": 6.26,
-        "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "weight": 105.1,
+        "pain": 1.0,
+        "points_pct": 30,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-29",
@@ -910,9 +910,9 @@
         "rhr": 53.0,
         "sleep_h": 7.91,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 30,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-30",
@@ -922,9 +922,9 @@
         "rhr": 52.0,
         "sleep_h": 6.92,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 0,
+        "tipo": "Home"
       },
       {
         "date": "2026-12-31",
@@ -934,9 +934,9 @@
         "rhr": 55.0,
         "sleep_h": 5.98,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 30,
+        "tipo": "Home"
       },
       {
         "date": "2027-01-01",
@@ -946,9 +946,9 @@
         "rhr": 57.0,
         "sleep_h": 6.57,
         "weight": null,
-        "pain": null,
-        "points_pct": null,
-        "tipo": null
+        "pain": 1.0,
+        "points_pct": 0,
+        "tipo": "Home"
       },
       {
         "date": "2027-01-02",
